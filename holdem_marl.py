@@ -137,7 +137,8 @@ def observation(pid, street, board, holes, active, street_paid,
     return state
 
 
-def play_hand(models, deck_rng, action_rng, epsilon, mode, train=False):
+def play_hand(models, deck_rng, action_rng, epsilon, mode, train=False, *, encode_observation=None, on_result=None):
+    seat_models = models if len(models) == 6 else [*models, models[3], models[3]]
     seats = list(range(6))
     deck_rng.shuffle(seats)  # uniform seating, fixed button index 0
     deck = list(range(52))
@@ -157,6 +158,7 @@ def play_hand(models, deck_rng, action_rng, epsilon, mode, train=False):
         board = full_board[:count]
         amount = 2 if street < 2 else 4
         street_paid = [0] * 6
+        last_actions = [None] * 6
         if street == 0:
             street_paid[sb], street_paid[bb] = SB, BB
         bet = BB if street == 0 else 0
@@ -176,11 +178,14 @@ def play_hand(models, deck_rng, action_rng, epsilon, mode, train=False):
                 legal.append(FOLD)
             if raises < 3:
                 legal.append(RAISE)
-            state = observation(pid, street, board, holes, active,
-                                street_paid, bet, sum(paid), pending, order, mode)
-            model = models[pid] if pid < 3 else models[3]
+            if encode_observation is None:
+                state = observation(pid, street, board, holes, active, street_paid, bet, sum(paid), pending, order, mode)
+            else:
+                state = encode_observation(pid, street, board, holes, active, street_paid, paid, bet, raises, order, last_actions, legal)
+            model = seat_models[pid]
             action = model.action(state, legal, epsilon, action_rng)
             history[pid].append((state, action))
+            last_actions[pid] = action
             actions[pid >= 3][action] += 1
             pending.remove(pid)
             if action == FOLD:
@@ -218,6 +223,8 @@ def play_hand(models, deck_rng, action_rng, epsilon, mode, train=False):
             models[p].update(history[p], profit[p] / BB)
         # One central model, shared reward; receipts from all three seats.
         models[3].update([item for p in B for item in history[p]], team_b / (3 * BB))
+    if on_result is not None:
+        on_result(history, profit)
     return team_b, actions, pot
 
 
