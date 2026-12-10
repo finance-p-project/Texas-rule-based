@@ -1,0 +1,38 @@
+{
+  "train": 4096,
+  "eval": 256,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "eval_seed": 2000000000,
+  "hidden": 32,
+  "batch_size": 128,
+  "snapshot_interval": 1024,
+  "lr": 0.001,
+  "treatments": {
+    "A": {
+      "shared_policy": false,
+      "team_reward": false,
+      "private": false
+    },
+    "B": {
+      "shared_policy": false,
+      "team_reward": false,
+      "private": true
+    },
+    "C": {
+      "shared_policy": true,
+      "team_reward": true,
+      "private": false
+    },
+    "D": {
+      "shared_policy": true,
+      "team_reward": true,
+      "private": true
+    }
+  }
+}
