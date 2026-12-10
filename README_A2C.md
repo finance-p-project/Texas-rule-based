@@ -32,6 +32,7 @@ Actor: 259 → tanh 32 → 행동 확률 3개(폴드, 체크/콜, 리밋 레이�
 Critic: 별도 259 → tanh 32 → 상황 가치 V 1개. Actor에는 Critic 출력이 입력되지 않습니다.
 
 각 선수의 행동 순서만 하나의 궤적으로 취급합니다. n=5, gamma=1이 기본입니다.
+여기서 5단계는 다섯 판이 아니라 다섯 번의 자기 의사결정입니다.
 5단계 안에 판이 끝나면 실제 종료 보상, 끝나지 않으면 5번째 다음 **자기 의사결정 관측**의 V를 사용합니다.
 중간 보상은 0이고 마지막 자기 행동 뒤에 최종 칩 손익이 정산됩니다.
 폴드한 선수도 이후 의사결정이 없으므로 마지막 자기 행동을 terminal로 처리합니다.
@@ -102,3 +103,10 @@ Critic 하나만의 인과 효과로 해석하지 않습니다. Critic은 운을
 
 참고: https://github.com/openai/baselines/blob/master/baselines/a2c/a2c.py
 및 https://stable-baselines3.readthedocs.io/en/master/modules/a2c.html
+
+## 완료한 본실험
+
+시드 42–46 × 유형별 10만 판 학습·최종 방향별 5000판 평가를 완료했습니다.
+[결과와 한계](a2c_validation/full_5seeds/RESULTS.md)에 학습 곡선, 행동 요약, REINFORCE 비교를 정리했습니다.
+그래프를 다시 만들려면 선택 의존성 `python -m pip install matplotlib` 설치 후
+`python plot_a2c.py a2c_validation/full_5seeds`를 실행합니다.

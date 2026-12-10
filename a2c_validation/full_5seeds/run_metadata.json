@@ -1,0 +1,262 @@
+{
+  "algorithm": "n-step A2C",
+  "training_hands": 2000000,
+  "final_evaluation_games": 1700000,
+  "curve_evaluation_games": 184320,
+  "total_simulated_games": 3884320,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "settings": [
+    {
+      "train": 100000,
+      "warmup": 0,
+      "eval": 5000,
+      "hidden": 32,
+      "batch_size": 128,
+      "snapshot_interval": 1024,
+      "n_steps": 5,
+      "curve_interval": 20000,
+      "curve_eval": 256,
+      "eval_seed": 2000000000,
+      "curve_seed": 3000000000,
+      "lr": 0.001,
+      "gamma": 1.0,
+      "entropy_coef": 0.01,
+      "value_coef": 0.5,
+      "seeds": [
+        42
+      ],
+      "algorithm": "n-step A2C",
+      "treatments": {
+        "A": {
+          "shared_policy": false,
+          "team_reward": false,
+          "private": false
+        },
+        "B": {
+          "shared_policy": false,
+          "team_reward": false,
+          "private": true
+        },
+        "C": {
+          "shared_policy": true,
+          "team_reward": true,
+          "private": false
+        },
+        "D": {
+          "shared_policy": true,
+          "team_reward": true,
+          "private": true
+        }
+      }
+    },
+    {
+      "train": 100000,
+      "warmup": 0,
+      "eval": 5000,
+      "hidden": 32,
+      "batch_size": 128,
+      "snapshot_interval": 1024,
+      "n_steps": 5,
+      "curve_interval": 20000,
+      "curve_eval": 256,
+      "eval_seed": 2000000000,
+      "curve_seed": 3000000000,
+      "lr": 0.001,
+      "gamma": 1.0,
+      "entropy_coef": 0.01,
+      "value_coef": 0.5,
+      "seeds": [
+        43
+      ],
+      "algorithm": "n-step A2C",
+      "treatments": {
+        "A": {
+          "shared_policy": false,
+          "team_reward": false,
+          "private": false
+        },
+        "B": {
+          "shared_policy": false,
+          "team_reward": false,
+          "private": true
+        },
+        "C": {
+          "shared_policy": true,
+          "team_reward": true,
+          "private": false
+        },
+        "D": {
+          "shared_policy": true,
+          "team_reward": true,
+          "private": true
+        }
+      }
+    },
+    {
+      "train": 100000,
+      "warmup": 0,
+      "eval": 5000,
+      "hidden": 32,
+      "batch_size": 128,
+      "snapshot_interval": 1024,
+      "n_steps": 5,
+      "curve_interval": 20000,
+      "curve_eval": 256,
+      "eval_seed": 2000000000,
+      "curve_seed": 3000000000,
+      "lr": 0.001,
+      "gamma": 1.0,
+      "entropy_coef": 0.01,
+      "value_coef": 0.5,
+      "seeds": [
+        44
+      ],
+      "algorithm": "n-step A2C",
+      "treatments": {
+        "A": {
+          "shared_policy": false,
+          "team_reward": false,
+          "private": false
+        },
+        "B": {
+          "shared_policy": false,
+          "team_reward": false,
+          "private": true
+        },
+        "C": {
+          "shared_policy": true,
+          "team_reward": true,
+          "private": false
+        },
+        "D": {
+          "shared_policy": true,
+          "team_reward": true,
+          "private": true
+        }
+      }
+    },
+    {
+      "train": 100000,
+      "warmup": 0,
+      "eval": 5000,
+      "hidden": 32,
+      "batch_size": 128,
+      "snapshot_interval": 1024,
+      "n_steps": 5,
+      "curve_interval": 20000,
+      "curve_eval": 256,
+      "eval_seed": 2000000000,
+      "curve_seed": 3000000000,
+      "lr": 0.001,
+      "gamma": 1.0,
+      "entropy_coef": 0.01,
+      "value_coef": 0.5,
+      "seeds": [
+        45
+      ],
+      "algorithm": "n-step A2C",
+      "treatments": {
+        "A": {
+          "shared_policy": false,
+          "team_reward": false,
+          "private": false
+        },
+        "B": {
+          "shared_policy": false,
+          "team_reward": false,
+          "private": true
+        },
+        "C": {
+          "shared_policy": true,
+          "team_reward": true,
+          "private": false
+        },
+        "D": {
+          "shared_policy": true,
+          "team_reward": true,
+          "private": true
+        }
+      }
+    },
+    {
+      "train": 100000,
+      "warmup": 0,
+      "eval": 5000,
+      "hidden": 32,
+      "batch_size": 128,
+      "snapshot_interval": 1024,
+      "n_steps": 5,
+      "curve_interval": 20000,
+      "curve_eval": 256,
+      "eval_seed": 2000000000,
+      "curve_seed": 3000000000,
+      "lr": 0.001,
+      "gamma": 1.0,
+      "entropy_coef": 0.01,
+      "value_coef": 0.5,
+      "seeds": [
+        46
+      ],
+      "algorithm": "n-step A2C",
+      "treatments": {
+        "A": {
+          "shared_policy": false,
+          "team_reward": false,
+          "private": false
+        },
+        "B": {
+          "shared_policy": false,
+          "team_reward": false,
+          "private": true
+        },
+        "C": {
+          "shared_policy": true,
+          "team_reward": true,
+          "private": false
+        },
+        "D": {
+          "shared_policy": true,
+          "team_reward": true,
+          "private": true
+        }
+      }
+    }
+  ],
+  "concurrent_seed_workers": 5,
+  "blas_threads_per_worker": 1,
+  "end_to_end_timing": [
+    {
+      "seed": 42,
+      "elapsed_seconds": 1143.857229942,
+      "games": 776864
+    },
+    {
+      "seed": 43,
+      "elapsed_seconds": 1138.768012068,
+      "games": 776864
+    },
+    {
+      "seed": 44,
+      "elapsed_seconds": 1177.5965744429998,
+      "games": 776864
+    },
+    {
+      "seed": 45,
+      "elapsed_seconds": 1142.954656926,
+      "games": 776864
+    },
+    {
+      "seed": 46,
+      "elapsed_seconds": 1156.3490901629998,
+      "games": 776864
+    }
+  ],
+  "source_sha256": {
+    "holdem_a2c.py": "c2881a16c04c6137c96a77a6206a5563bb394017cb3e20e12cff2fd22415a351",
+    "holdem_curriculum.py": "443645afc2b7a21d4f0bcc94b2051f3762c7135fec8371f9db751281f2d98475",
+    "holdem_reinforce.py": "9633e44ef3a555c39fe674d5057099f8686817728b09b80be337001e2d8d67b1",
+    "holdem_marl.py": "06e0383cd73bc385734a9c8e7fd8328dd821aa9c7b3962c186120327cdca51f2"
+  },
+  "reference_reinforce_commit": "fff717d053819afa9c2064e48d6b73527152c31a"
+}
