@@ -1,0 +1,209 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "tested_source_tree": "8c8be5bf5088de5128b4e36ce07447a78383125a",
+  "blas_threads_per_worker": 1,
+  "concurrent_seed_workers": 5,
+  "training_hands_total": 2000000,
+  "evaluation_games_executed": 1300000,
+  "total_simulated_hands": 3300000,
+  "seeds": [
+    {
+      "train": 100000,
+      "eval": 5000,
+      "seeds": [
+        42
+      ],
+      "eval_seed": 2000000000,
+      "hidden": 32,
+      "batch_size": 128,
+      "snapshot_interval": 1024,
+      "lr": 0.001,
+      "treatments": {
+        "A": {
+          "shared_policy": false,
+          "team_reward": false,
+          "private": false
+        },
+        "B": {
+          "shared_policy": false,
+          "team_reward": false,
+          "private": true
+        },
+        "C": {
+          "shared_policy": true,
+          "team_reward": true,
+          "private": false
+        },
+        "D": {
+          "shared_policy": true,
+          "team_reward": true,
+          "private": true
+        }
+      }
+    },
+    {
+      "train": 100000,
+      "eval": 5000,
+      "seeds": [
+        43
+      ],
+      "eval_seed": 2000000000,
+      "hidden": 32,
+      "batch_size": 128,
+      "snapshot_interval": 1024,
+      "lr": 0.001,
+      "treatments": {
+        "A": {
+          "shared_policy": false,
+          "team_reward": false,
+          "private": false
+        },
+        "B": {
+          "shared_policy": false,
+          "team_reward": false,
+          "private": true
+        },
+        "C": {
+          "shared_policy": true,
+          "team_reward": true,
+          "private": false
+        },
+        "D": {
+          "shared_policy": true,
+          "team_reward": true,
+          "private": true
+        }
+      }
+    },
+    {
+      "train": 100000,
+      "eval": 5000,
+      "seeds": [
+        44
+      ],
+      "eval_seed": 2000000000,
+      "hidden": 32,
+      "batch_size": 128,
+      "snapshot_interval": 1024,
+      "lr": 0.001,
+      "treatments": {
+        "A": {
+          "shared_policy": false,
+          "team_reward": false,
+          "private": false
+        },
+        "B": {
+          "shared_policy": false,
+          "team_reward": false,
+          "private": true
+        },
+        "C": {
+          "shared_policy": true,
+          "team_reward": true,
+          "private": false
+        },
+        "D": {
+          "shared_policy": true,
+          "team_reward": true,
+          "private": true
+        }
+      }
+    },
+    {
+      "train": 100000,
+      "eval": 5000,
+      "seeds": [
+        45
+      ],
+      "eval_seed": 2000000000,
+      "hidden": 32,
+      "batch_size": 128,
+      "snapshot_interval": 1024,
+      "lr": 0.001,
+      "treatments": {
+        "A": {
+          "shared_policy": false,
+          "team_reward": false,
+          "private": false
+        },
+        "B": {
+          "shared_policy": false,
+          "team_reward": false,
+          "private": true
+        },
+        "C": {
+          "shared_policy": true,
+          "team_reward": true,
+          "private": false
+        },
+        "D": {
+          "shared_policy": true,
+          "team_reward": true,
+          "private": true
+        }
+      }
+    },
+    {
+      "train": 100000,
+      "eval": 5000,
+      "seeds": [
+        46
+      ],
+      "eval_seed": 2000000000,
+      "hidden": 32,
+      "batch_size": 128,
+      "snapshot_interval": 1024,
+      "lr": 0.001,
+      "treatments": {
+        "A": {
+          "shared_policy": false,
+          "team_reward": false,
+          "private": false
+        },
+        "B": {
+          "shared_policy": false,
+          "team_reward": false,
+          "private": true
+        },
+        "C": {
+          "shared_policy": true,
+          "team_reward": true,
+          "private": false
+        },
+        "D": {
+          "shared_policy": true,
+          "team_reward": true,
+          "private": true
+        }
+      }
+    }
+  ],
+  "timing_end_to_end": [
+    {
+      "seed": 42,
+      "elapsed_seconds": 721.9449540109999,
+      "completed_games": 660000
+    },
+    {
+      "seed": 43,
+      "elapsed_seconds": 755.5504642710002,
+      "completed_games": 660000
+    },
+    {
+      "seed": 44,
+      "elapsed_seconds": 743.9277386909998,
+      "completed_games": 660000
+    },
+    {
+      "seed": 45,
+      "elapsed_seconds": 752.2034172689996,
+      "completed_games": 660000
+    },
+    {
+      "seed": 46,
+      "elapsed_seconds": 750.8510603499999,
+      "completed_games": 660000
+    }
+  ]
+}
