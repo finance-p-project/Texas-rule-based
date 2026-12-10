@@ -6,10 +6,10 @@ import json
 import random
 from pathlib import Path
 
-import numpy as np
 from holdem_marl import BB, play_hand
 from holdem_reinforce import DIM, Policy, RandomPolicy, encode, seats
 from holdem_ppo import make_ppo_team, CLIP_RATIO, UPDATE_EPOCHS, MINIBATCH_SIZE
+import numpy as np
 
 # B has personal rewards AND teammate-card observations (unlike V3's B).
 CONFIG = {
