@@ -4,5 +4,5 @@ __pycache__/
 .vscode/
 .DS_Store
 runs/
-results/
+results/**/*.partial.jsonl
 *.tmp
