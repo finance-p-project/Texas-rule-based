@@ -13,25 +13,27 @@ import torch
 from holdem_marl import BB
 from .bots import bot_action
 from .engine import Table
-from .features import OBS_DIM, GLOBAL_DIM, encode_obs, encode_global
+from .features import OBS_DIM, CRITICS, encode_obs
 from .ppo import sample
 
 
 class NetController:
-    def __init__(self, agent, name, reward="individual", learn=False, global_critic=False):
+    def __init__(self, agent, name, reward="individual", learn=False, critic="local"):
         self.agent, self.name, self.reward = agent, name, reward
-        self.learn, self.global_critic = learn, global_critic
+        self.learn = learn
+        self.critic_dim, self.critic_enc, _ = CRITICS[critic]
         self.episodes = []  # learning only: (steps, raw_reward, table_kind)
 
     def decide(self, tables, idxs, rng):
         n = len(idxs)
         obs = np.zeros((n, OBS_DIM), dtype=np.float32)
         mask = np.zeros((n, 3), dtype=bool)
-        cin = np.zeros((n, GLOBAL_DIM), dtype=np.float32) if self.learn and self.global_critic else None
+        cin = (np.zeros((n, self.critic_dim), dtype=np.float32)
+               if self.learn and self.critic_enc is not None else None)
         for row, i in enumerate(idxs):
             t = tables[i]
             if cin is not None:
-                encode_global(t, t.to_act, cin[row])
+                self.critic_enc(t, t.to_act, cin[row])
                 obs[row] = cin[row, :OBS_DIM]
             else:
                 encode_obs(t, t.to_act, obs[row])

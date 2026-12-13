@@ -11,7 +11,8 @@ import torch
 
 import holdem_marl as hm
 from .engine import Table
-from .features import (hand_category, encode_obs, encode_global, OBS_DIM, GLOBAL_DIM, O_HOLE, preflop)
+from .features import (hand_category, encode_obs, encode_global, encode_team, OBS_DIM, GLOBAL_DIM,
+                       TEAM_DIM, O_HOLE, preflop)
 from .bots import bot_action, BOT_NAMES
 
 
@@ -87,6 +88,21 @@ def test_observation():
         assert g[OBS_DIM:].sum() > 0
         t.holes = saved
         t.cache.clear()
+        # Team critic: sees the two teammates' hands, never an opponent's.
+        tm = encode_team(t, pid)
+        assert tm.shape == (TEAM_DIM,) and np.array_equal(tm[:OBS_DIM], x) and tm[OBS_DIM:].sum() > 0
+        opp = [p for p in others if (p < 3) != (pid < 3)]
+        mates = [p for p in others if (p < 3) == (pid < 3)]
+        for j, p in enumerate(opp):
+            t.holes[p] = spare[2 * j:2 * j + 2]
+        t.cache.clear()
+        assert np.array_equal(tm, encode_team(t, pid)), "team critic state leaks opponents' cards"
+        t.holes = list(saved)
+        t.holes[mates[0]] = [c for c in spare if c not in t.holes[mates[0]]][:2]
+        t.cache.clear()
+        assert not np.array_equal(tm, encode_team(t, pid)), "team critic state ignores teammates' cards"
+        t.holes = saved
+        t.cache.clear()
     # Relabelling suits consistently gives the same observation. (Exact when no two of the
     # player's / board cards share a rank; with rank ties the canonical form is approximate.)
     t = next(t for t in _mid_hand_tables(200, seed=5)
@@ -129,7 +145,7 @@ def test_training_and_resume():
     from .train import main
     root = Path(tempfile.mkdtemp(prefix="ppo_selftest_"))
     try:
-        for critic in ("local", "global"):
+        for critic in ("local", "team", "global"):
             a, b = root / f"{critic}_full", root / f"{critic}_resumed"
             assert main(_tiny(a, critic)) == 0
             assert main(_tiny(b, critic, ["--stop-after-updates", "3"])) == 0
@@ -143,7 +159,7 @@ def test_training_and_resume():
             assert _log(a / "train_log.csv") == _log(b / "train_log.csv"), "train logs differ after resume"
             assert _log(a / "eval_log.csv") == _log(b / "eval_log.csv"), "eval logs differ after resume"
             assert main(_tiny(b, critic)) == 0  # already complete -> skip
-            print(f"  training ({'MAPPO' if critic == 'global' else 'IPPO'}): runs, and stop+resume == uninterrupted run")
+            print(f"  training ({critic} critic): runs, and stop+resume == uninterrupted run")
     finally:
         shutil.rmtree(root, ignore_errors=True)
 

@@ -23,7 +23,7 @@ import torch
 
 from .bots import BOT_NAMES
 from .engine import Table, KIND_NAMES
-from .features import OBS_DIM, GLOBAL_DIM
+from .features import OBS_DIM, CRITICS
 from .ppo import TeamAgent, RunningVar, gae, ppo_update
 from .rollout import NetController, BotController, play, duplicate_match, bb100
 
@@ -107,8 +107,8 @@ class Run:
     def __init__(self, cfg, out):
         self.cfg, self.out = cfg, out
         seed = cfg["seed"]
-        self.tag = f"{'mappo' if cfg['critic'] == 'global' else 'ippo'} s{seed}"
-        self.critic_dim = GLOBAL_DIM if cfg["critic"] == "global" else OBS_DIM
+        self.critic_dim, _, prefix = CRITICS[cfg["critic"]]
+        self.tag = f"{prefix} s{seed}"
         self.per_update = cfg["n_tables"] * cfg["hands_per_table"]
         self.total_updates = math.ceil(cfg["total_hands"] / self.per_update)
         self.warmup_updates = math.ceil(cfg["warmup_frac"] * self.total_updates)
@@ -125,8 +125,7 @@ class Run:
         self.elapsed = 0.0
         self.pool = {k: [] for k in TEAMS}  # snapshot file names, oldest first
         self._snap_cache = {}
-        glob = cfg["critic"] == "global"
-        self.learners = {k: NetController(a, k, TEAMS[k], learn=True, global_critic=glob)
+        self.learners = {k: NetController(a, k, TEAMS[k], learn=True, critic=cfg["critic"])
                          for k, a in self.agents.items()}
         self.bots = {b: BotController(b) for b in BOT_NAMES}
         (out / "pool").mkdir(parents=True, exist_ok=True)
@@ -282,8 +281,9 @@ class Run:
 def parse(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--seed", type=int, required=True)
-    p.add_argument("--critic", choices=["local", "global"], required=True, help="local = IPPO, global = MAPPO")
-    p.add_argument("--out", type=Path, help="run folder (default runs/<ippo|mappo>_s<seed>)")
+    p.add_argument("--critic", choices=list(CRITICS), required=True,
+                   help="local = IPPO, team = MAPPO with teammates' hands, global = MAPPO with all hands")
+    p.add_argument("--out", type=Path, help="run folder (default runs/<ippo|mappo_team|mappo>_s<seed>)")
     for k, v in DEFAULTS.items():
         p.add_argument("--" + k.replace("_", "-"), type=type(v), default=v)
     p.add_argument("--overwrite", action="store_true", help="delete this run folder and start over")
@@ -296,7 +296,7 @@ def main(argv=None):
     args = parse(argv)
     torch.set_num_threads(1)
     cfg = {"seed": args.seed, "critic": args.critic, **{k: getattr(args, k) for k in DEFAULTS}}
-    out = args.out or Path("runs") / f"{'mappo' if args.critic == 'global' else 'ippo'}_s{args.seed}"
+    out = args.out or Path("runs") / f"{CRITICS[args.critic][2]}_s{args.seed}"
     if args.overwrite and (out / "config.json").exists():
         shutil.rmtree(out)
     out.mkdir(parents=True, exist_ok=True)

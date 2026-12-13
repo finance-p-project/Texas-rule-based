@@ -15,9 +15,10 @@ import sys
 import time
 from pathlib import Path
 
+PREFIX = {"local": "ippo", "team": "mappo_team", "global": "mappo"}
 DEFAULT_TOTAL_HANDS = 1_000_000
 HANDS_PER_UPDATE = 4096           # n_tables * hands_per_table with the defaults
-MAPPO_COST = 1.35                 # MAPPO is ~35% slower per hand than IPPO
+COST = {"local": 1.0, "team": 1.15, "global": 1.35}   # relative time per hand
 
 
 def remaining_work(out, critic):
@@ -35,7 +36,7 @@ def remaining_work(out, critic):
     if log.exists():
         with log.open(encoding="utf8") as f:
             done = max(0, sum(1 for _ in f) - 1) * HANDS_PER_UPDATE
-    return max(0, total - done) * (MAPPO_COST if critic == "global" else 1.0)
+    return max(0, total - done) * COST[critic]
 
 
 def spawn(cmd, log):
@@ -48,7 +49,7 @@ def spawn(cmd, log):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--seeds", type=int, nargs="+", default=list(range(42, 52)))
-    p.add_argument("--critic", nargs="+", choices=["local", "global"], default=["local", "global"])
+    p.add_argument("--critic", nargs="+", choices=["local", "team", "global"], default=["local", "global"])
     p.add_argument("--workers", type=int, default=12, help="parallel processes (keep below CPU thread count)")
     p.add_argument("--root", type=Path, default=Path("runs"))
     p.add_argument("--retries", type=int, default=3, help="automatic resumes per run after an error exit")
@@ -62,7 +63,7 @@ def main():
     jobs = []
     for critic in args.critic:
         for seed in args.seeds:
-            out = args.root / f"{'mappo' if critic == 'global' else 'ippo'}_s{seed}"
+            out = args.root / f"{PREFIX[critic]}_s{seed}"
             if (out / "done.json").exists():
                 print(f"skip (done): {out}")
                 continue

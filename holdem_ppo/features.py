@@ -204,6 +204,7 @@ O_HIST = O_OTHERS + 25           # 161
 O_AGG = O_HIST + 4 * 6 * 5       # 281
 OBS_DIM = O_AGG + 4 * 7          # 309
 GLOBAL_DIM = OBS_DIM + 5 * (52 + N_FEAT)  # 644
+TEAM_DIM = OBS_DIM + 2 * (52 + N_FEAT)    # 443
 
 
 def encode_obs(table, pid, out=None):
@@ -262,6 +263,35 @@ def encode_global(table, pid, out=None):
             x[b + canon(c, m)] = 1.0
         x[b + 52:b + 52 + N_FEAT] = hand_features(table, other)
     return x
+
+
+def encode_team(table, pid, out=None):
+    """Team-level critic state: o_i plus the hands of the two teammates only (seat order relative to i).
+    Opponents' hands are never included."""
+    x = np.zeros(TEAM_DIM, dtype=np.float32) if out is None else out
+    encode_obs(table, pid, x[:OBS_DIM])
+    m = suit_map(table.holes[pid], table.board)
+    pos = table.position[pid]
+    mine = pid < 3
+    slot = 0
+    for k in range(1, 6):
+        other = table.seats[(pos + k) % 6]
+        if (other < 3) != mine:
+            continue
+        b = OBS_DIM + slot * (52 + N_FEAT)
+        for c in _by_rank(table.holes[other]):
+            x[b + canon(c, m)] = 1.0
+        x[b + 52:b + 52 + N_FEAT] = hand_features(table, other)
+        slot += 1
+    return x
+
+
+# critic mode -> (critic input size, encoder or None for the plain observation, run-folder prefix)
+CRITICS = {
+    "local": (OBS_DIM, None, "ippo"),             # IPPO
+    "team": (TEAM_DIM, encode_team, "mappo_team"),  # MAPPO, team-level critic (teammates' hands)
+    "global": (GLOBAL_DIM, encode_global, "mappo"),  # MAPPO, full-information critic (all hands)
+}
 
 
 def mask_array(table):

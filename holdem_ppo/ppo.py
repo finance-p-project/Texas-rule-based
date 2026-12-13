@@ -100,6 +100,8 @@ def ppo_update(agent, opt, batch, cfg, lr, ent_coef, gen):
         perm = torch.randperm(n, generator=gen)
         for start in range(0, n, mb_size):
             idx = perm[start:start + mb_size]
+            if len(idx) < 2:  # a 1-sample remainder has no std for advantage normalisation
+                continue
             logits = agent.masked_logits(agent.actor(obs[idx]), mask[idx])
             dist = torch.distributions.Categorical(logits=logits)
             logp = dist.log_prob(act[idx])

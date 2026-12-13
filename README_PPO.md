@@ -5,9 +5,15 @@
 | 조건 | 옵션 | critic 입력 |
 |---|---|---|
 | 본실험: IPPO | `--critic local` | 자기 관측 (309차원) |
-| 보조 실험: MAPPO | `--critic global` | 자기 관측 + 다른 5명의 손패 (644차원) |
+| MAPPO (팀 정보) | `--critic team` | 자기 관측 + 같은 팀 동료 2명의 손패 (443차원). 상대 팀 손패는 보지 않음 |
+| MAPPO (전체 정보) | `--critic global` | 자기 관측 + 다른 5명의 손패 (644차원) |
 
-actor는 두 조건 모두 자기 관측만 사용합니다.
+actor는 모든 조건에서 자기 관측만 사용합니다. 실제 게임(평가)에서는 누구도 남의 카드를 보지 않습니다. 결과 폴더 이름은 각각 `ippo_s*`, `mappo_team_s*`, `mappo_s*`입니다.
+
+```
+:: MAPPO (팀 정보), 시드 10개. 메모리가 프로세스당 약 1GB 필요하므로 workers는 여유 메모리에 맞춥니다.
+python -m holdem_ppo.run_all --seeds 42 43 44 45 46 47 48 49 50 51 --critic team --workers 4 --root runs/main
+```
 
 ## 준비
 Python 3.10 이상, `pip install torch numpy` (CPU 버전으로 충분)
