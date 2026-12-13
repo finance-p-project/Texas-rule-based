@@ -22,7 +22,7 @@ plt.rcParams.update({
     "legend.frameon": False, "savefig.dpi": 160, "savefig.bbox": "tight",
 })
 TEAM = {"I": ("I팀 (개인 보상)", "#257de0", "-"), "C": ("C팀 (팀 보상)", "#f47230", "--")}
-COND = {"ippo": "IPPO", "mappo": "MAPPO"}
+COND = {"ippo": "IPPO", "mappo_team": "MAPPO (팀 정보)", "mappo": "MAPPO (전체 정보)"}
 TEXT = "#333333"
 
 
@@ -78,13 +78,18 @@ def pair(ax, x, getter):
         ax.texts[-1].set_position((xe + 0.012 * (x[-1] - x[0]) * 2, y))
 
 
+def available(root):
+    return [c for c in COND if glob.glob(str(Path(root) / f"{c}_s*" / "done.json"))]
+
+
 def xhands(rows):
     return np.array([float(x["hands"]) for x in rows[0]]) / 1e6
 
 
 def fig_i_vs_c(root, out):
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharey=True)
-    for ax, cond in zip(axes, COND):
+    conds = available(root)
+    fig, axes = plt.subplots(1, len(conds), figsize=(5.5 * len(conds), 4), sharey=True)
+    for ax, cond in zip(np.atleast_1d(axes), conds):
         rows, n = load(root, cond, "eval_log.csv")
         x = xhands(rows)
         a = col(rows, "I_vs_C_bb100")
@@ -107,8 +112,9 @@ def fig_i_vs_c(root, out):
 
 def fig_vs_bots(root, out):
     bots = [("tight", "타이트 봇"), ("station", "콜링 스테이션"), ("random", "무작위 봇")]
-    fig, axes = plt.subplots(2, 3, figsize=(13, 7), sharex=True)
-    for r, cond in enumerate(COND):
+    conds = available(root)
+    fig, axes = plt.subplots(len(conds), 3, figsize=(13, 3.5 * len(conds)), sharex=True, squeeze=False)
+    for r, cond in enumerate(conds):
         rows, n = load(root, cond, "eval_log.csv")
         x = xhands(rows)
         for c, (bot, title) in enumerate(bots):
@@ -118,7 +124,7 @@ def fig_vs_bots(root, out):
             ax.set_title(f"{COND[cond]} · vs {title}", color=TEXT)
             if c == 0:
                 ax.set_ylabel("BB/100")
-            if r == 1:
+            if r == len(conds) - 1:
                 ax.set_xlabel("학습한 판 수 (백만)")
     axes[0, 0].legend(loc="lower right")
     fig.suptitle(f"고정 봇 상대 성적 (복기식 평가, 시드 평균 ± 95% 구간)", color=TEXT)
@@ -130,15 +136,16 @@ def fig_vs_bots(root, out):
 def fig_train_stats(root, out):
     stats_ = [("entropy", "정책 엔트로피"), ("explained_var", "critic explained variance"),
               ("approx_kl", "approx KL (업데이트 크기)")]
-    fig, axes = plt.subplots(2, 3, figsize=(13, 7), sharex=True)
-    for r, cond in enumerate(COND):
+    conds = available(root)
+    fig, axes = plt.subplots(len(conds), 3, figsize=(13, 3.5 * len(conds)), sharex=True, squeeze=False)
+    for r, cond in enumerate(conds):
         rows, n = load(root, cond, "train_log.csv")
         x = xhands(rows)
         for c, (key, title) in enumerate(stats_):
             ax = axes[r, c]
             pair(ax, x, lambda t: col(rows, f"{t}_{key}", smooth=9))
             ax.set_title(f"{COND[cond]} · {title}", color=TEXT)
-            if r == 1:
+            if r == len(conds) - 1:
                 ax.set_xlabel("학습한 판 수 (백만)")
     axes[0, 0].legend(loc="upper right")
     fig.suptitle("학습 상태 지표 (업데이트 9회 이동평균, 시드 평균 ± 95% 구간)", color=TEXT)
@@ -149,8 +156,9 @@ def fig_train_stats(root, out):
 
 def fig_actions(root, out):
     kinds = [("fold", "폴드"), ("check", "체크"), ("call", "콜"), ("bet", "벳"), ("raise", "레이즈")]
-    fig, axes = plt.subplots(2, 5, figsize=(16, 6.5), sharex=True)
-    for r, cond in enumerate(COND):
+    conds = available(root)
+    fig, axes = plt.subplots(len(conds), 5, figsize=(16, 3.25 * len(conds)), sharex=True, squeeze=False)
+    for r, cond in enumerate(conds):
         rows, n = load(root, cond, "train_log.csv")
         x = xhands(rows)
         for c, (key, title) in enumerate(kinds):
@@ -159,7 +167,7 @@ def fig_actions(root, out):
             ax.set_title(f"{COND[cond]} · {title}", color=TEXT)
             if c == 0:
                 ax.set_ylabel("행동 비율 (%)")
-            if r == 1:
+            if r == len(conds) - 1:
                 ax.set_xlabel("학습한 판 수 (백만)")
     axes[0, 0].legend(loc="lower right")
     fig.suptitle("행동 비율 변화 (학습 중 전체 테이블, 업데이트 9회 이동평균, 시드 평균 ± 95% 구간)", color=TEXT)

@@ -292,9 +292,29 @@ def parse(argv=None):
     return p.parse_args(argv)
 
 
+def no_power_throttling():
+    """Windows 11 throttles background processes without a window (EcoQoS: efficiency cores, low clock),
+    which halves training speed under pythonw. Opt this process out. No-op elsewhere."""
+    if sys.platform != "win32":
+        return
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class State(ctypes.Structure):
+            _fields_ = [("Version", wintypes.ULONG), ("ControlMask", wintypes.ULONG), ("StateMask", wintypes.ULONG)]
+        k = ctypes.WinDLL("kernel32")
+        k.GetCurrentProcess.restype = wintypes.HANDLE
+        s = State(1, 0x1, 0)  # control EXECUTION_SPEED, state 0 = never throttle
+        k.SetProcessInformation(k.GetCurrentProcess(), 4, ctypes.byref(s), ctypes.sizeof(s))  # 4 = ProcessPowerThrottling
+    except Exception:
+        pass
+
+
 def main(argv=None):
     args = parse(argv)
     torch.set_num_threads(1)
+    no_power_throttling()
     cfg = {"seed": args.seed, "critic": args.critic, **{k: getattr(args, k) for k in DEFAULTS}}
     out = args.out or Path("runs") / f"{CRITICS[args.critic][2]}_s{args.seed}"
     if args.overwrite and (out / "config.json").exists():
