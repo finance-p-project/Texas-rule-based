@@ -30,5 +30,11 @@
     "torch": "2.12.1+cpu",
     "ram_gb": 15.7,
     "concurrent_runs": 3
+  },
+  "submitted": {
+    "update": 244,
+    "trained_hands": 999424,
+    "train_seconds": 2937.175076300031,
+    "note": "final_policy.pt is the policy after update 244 (999,424 hands), exported from the run's checkpoint with holdem_mappo.export. The run's update 245 (hands 999,425-1,003,520) and its final evaluation are not part of the submitted policy."
   }
 }

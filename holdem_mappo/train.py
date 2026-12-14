@@ -153,7 +153,8 @@ class Run:
         self.kind = kind
         self.tag = f"{kind} s{seed}"
         self.per_update = cfg["n_tables"] * cfg["hands_per_table"]
-        self.total_updates = math.ceil(cfg["total_hands"] / self.per_update)
+        # round down: a run never trains on more hands than total_hands (the rules cap a run at 1M hands)
+        self.total_updates = max(1, cfg["total_hands"] // self.per_update)
         self.warmup_updates = math.ceil(cfg["warmup_frac"] * self.total_updates)
         self.eval_every = max(1, round(cfg["eval_every_hands"] / self.per_update))
 

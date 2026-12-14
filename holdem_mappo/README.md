@@ -25,6 +25,7 @@ python -m holdem_mappo.run_all --types A B C D E F --workers 3  :: 본 학습: �
 python -m holdem_mappo.train --type C                           :: 유형 하나만
 python -m holdem_mappo.league --root runs_nl --workers 4        :: 내부 리그와 공통 검증으로 대표 유형 고르기
 python -m holdem_mappo.reward_noise --root runs_nl              :: 개인 보상과 팀 보상의 잡음 비교 (평가만)
+python -m holdem_mappo.export <체크포인트> <출력 파일>            :: 체크포인트에서 제출용 정책 파일 만들기
 ```
 - 결과는 `runs_nl/<유형>_s42/`에 저장합니다. 본 학습 결과 정리는 [`results_nl/`](../results_nl/README.md)에 있습니다.
 - 프로세스 하나가 메모리를 1GB 넘게 씁니다. `--workers`는 여유 메모리에 맞춥니다.
@@ -36,7 +37,7 @@ python -m holdem_mappo.reward_noise --root runs_nl              :: 개인 보상
   - 베팅 상태: 팟, 콜할 금액, 레이즈 비용, 남은 칩, 팟 대비 콜 금액, 팟 대비 남은 칩, 올인을 받는 중인지
   - 자리, 다른 좌석의 상태(폴드, 팀원 여부, 남은 칩, 베팅, 올인), 스트리트별 행동 횟수, 마지막으로 올린 좌석
 - **신경망**: 은닉층 256-256, tanh, actor와 critic 분리, 출력 4개(폴드, 체크/콜, 팟 크기 레이즈, 올인). 불가능한 행동은 마스크합니다.
-- **PPO**: 4,096판(테이블 256개 × 16판)마다 업데이트, 100만 판이면 245회. epoch 4, 미니배치 16, clip 0.2, GAE λ 0.95, γ 1, 엔트로피 계수 0.01→0.001, 기울기 제한 0.5(actor와 critic 따로)
+- **PPO**: 4,096판(테이블 256개 × 16판)마다 업데이트, 100만 판이면 244회(999,424판). 업데이트 횟수는 내림으로 정해서 지정한 판 수를 넘지 않습니다. epoch 4, 미니배치 16, clip 0.2, GAE λ 0.95, γ 1, 엔트로피 계수 0.01→0.001, 기울기 제한 0.5(actor와 critic 따로)
 - **학습률**: 3e-4에서 3e-5까지 줄입니다. 기존 실험은 0까지 줄였는데, 후반에 거의 배우지 않는 구간이 생겨서 바꿨습니다.
 - **학습 상대** (테이블 비율)
   - 자기 자신(현재 정책이 양쪽 팀): 50%
