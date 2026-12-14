@@ -51,7 +51,7 @@ python -m holdem_mappo.league --root runs_nl --workers 4        :: 내부 리그
 | `train_log.csv` | 업데이트마다: 상대 종류별 BB/100, 손실, 엔트로피, KL, explained variance, 행동 비율, 속도 |
 | `eval_log.csv` | 10만 판마다: 고정 봇 3종 상대 복기식 평가 |
 | `final_policy.pt` | 최종 actor (대회 제출용) |
-| `done.json` | 유형, 학습 판 수, 걸린 시간, 최종 평가, 장비 기록(CPU, 스레드 수, 동시 실행 수, 메모리) |
+| `done.json` | 유형, 학습 판 수, 평가에만 쓴 판 수, 걸린 시간, 최종 평가, 장비 기록(CPU, 스레드 수, 동시 실행 수, 메모리) |
 | `pool/` | 상대 풀용 과거 스냅샷 |
 
 ## 대회 제출

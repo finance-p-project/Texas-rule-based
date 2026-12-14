@@ -302,6 +302,8 @@ class Run:
             v = duplicate_match(frozen, BotController(b, 12345 + m), deals, n_tables, deal_seed, [self.cfg["seed"], m])
             out[f"vs_{b}_bb100"], out[f"vs_{b}_ci95"] = bb100(v)
         out["vs_bots_bb100"] = float(np.mean([out[f"vs_{b}_bb100"] for b in BOT_NAMES]))
+        # hands actually played (both seat orientations); evaluation only, not counted as training
+        out["eval_hands"] = 2 * n_tables * -(-deals // n_tables) * len(BOT_NAMES)
         return out
 
 
@@ -391,12 +393,14 @@ def main(argv=None):
     final = run.evaluate(cfg["final_eval_deals"])
     hands = run.update * run.per_update
     eval_log.append({"update": run.update, "hands": hands, **final})
+    with (out / "eval_log.csv").open(encoding="utf-8-sig", newline="") as f:
+        eval_hands = sum(int(r["eval_hands"]) for r in csv.DictReader(f))
     torch.save({"config": cfg, "type": run.kind, "hidden": cfg["hidden"], "actor_dim": ACTOR_DIM,
                 "critic_dim": CRITIC_DIM, "engine_version": ENGINE_VERSION, "trained_hands": hands,
                 "actors": [n.actor.state_dict() for n in run.nets]}, out / "final_policy.pt")
     (out / "done.json").write_text(json.dumps({
         "type": run.kind, **TYPES[run.kind], "critic": "all hole cards (MAPPO, training only)",
-        "seed": cfg["seed"], "update": run.update, "trained_hands": hands, "train_seconds": run.elapsed,
+        "seed": cfg["seed"], "update": run.update, "trained_hands": hands, "eval_hands": eval_hands, "train_seconds": run.elapsed,
         "stopped_by_time_limit": timed_out, "engine_version": ENGINE_VERSION,
         "final_eval": final, "hardware": hardware()}, indent=2), encoding="utf8")
     print(f"[{run.tag}] done: {hands:,} hands in {fmt_time(run.elapsed)}, "

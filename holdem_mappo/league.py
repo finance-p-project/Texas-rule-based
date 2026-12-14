@@ -6,6 +6,12 @@ Rules (docs/common_match_rules.md, section 6): duplicate evaluation, 10,000 deal
 validation seed 1000. The entry is the type with the best mean BB/100 in the internal league;
 a tie is broken by the mean against the three fixed bots.
 """
+import os
+
+# The rules time act() on one thread: keep numpy's BLAS single-threaded (must be set before numpy loads).
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+
 import argparse
 import csv
 import json
