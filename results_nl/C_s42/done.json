@@ -1,0 +1,34 @@
+{
+  "type": "C",
+  "shared": true,
+  "reward": "team",
+  "share": false,
+  "critic": "all hole cards (MAPPO, training only)",
+  "seed": 42,
+  "update": 245,
+  "trained_hands": 1003520,
+  "eval_hands": 184320,
+  "train_seconds": 2822.775031200028,
+  "stopped_by_time_limit": false,
+  "engine_version": "1.0.0",
+  "final_eval": {
+    "vs_random_bb100": 808.0125,
+    "vs_random_ci95": 68.8566841350332,
+    "vs_tight_bb100": 87.27291666666666,
+    "vs_tight_ci95": 18.594316243740714,
+    "vs_station_bb100": 3584.15525,
+    "vs_station_ci95": 79.08389760187927,
+    "vs_bots_bb100": 1493.1468888888887,
+    "eval_hands": 61440
+  },
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 16,
+    "torch_threads": 1,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.0rc2",
+    "torch": "2.12.1+cpu",
+    "ram_gb": 15.7,
+    "concurrent_runs": 3
+  }
+}

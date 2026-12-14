@@ -24,8 +24,9 @@ python -m holdem_mappo.selftest                                 :: 자체 테스
 python -m holdem_mappo.run_all --types A B C D E F --workers 3  :: 본 학습: 유형마다 시드 42, 100만 판
 python -m holdem_mappo.train --type C                           :: 유형 하나만
 python -m holdem_mappo.league --root runs_nl --workers 4        :: 내부 리그와 공통 검증으로 대표 유형 고르기
+python -m holdem_mappo.reward_noise --root runs_nl              :: 개인 보상과 팀 보상의 잡음 비교 (평가만)
 ```
-- 결과는 `runs_nl/<유형>_s42/`에 저장합니다.
+- 결과는 `runs_nl/<유형>_s42/`에 저장합니다. 본 학습 결과 정리는 [`results_nl/`](../results_nl/README.md)에 있습니다.
 - 프로세스 하나가 메모리를 1GB 넘게 씁니다. `--workers`는 여유 메모리에 맞춥니다.
 - 같은 명령을 다시 실행하면 끊긴 곳부터 이어서 학습합니다. 이어서 돌린 결과는 끊지 않고 돌린 결과와 같습니다.
 
