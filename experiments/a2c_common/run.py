@@ -16,7 +16,7 @@ from holdem_common import VERSION, BOTS, new_deal, play_hand
 from holdem_common.match import duplicate_match, league
 from .model import Team, MODES, DIM
 
-ENGINE_COMMIT = 'c7676b211da7249b44b489643a764781c38c9fd0'
+ENGINE_COMMIT = '5bd68f7836511b18dda26f8630dfd72d0eb4bb0f'
 FORMAT = 'common-a2c-v1'
 
 
@@ -62,17 +62,18 @@ def reserve(root, amount, category):
 
 
 def train(root, mode, hands=1_000_000, provisional=False, resume=False,
-          hidden=32, lr=.001, batch=128, refresh=1024, hours=12.):
+          hidden=32, lr=.001, batch=128, refresh=1024, hours=12., allow_unmerged_engine=False):
     if mode not in MODES or not 0 < hands <= 1_000_000 or not 0 < hours <= 12:
         raise ValueError('Invalid mode, hand budget or time budget')
     if hidden < 1 or batch < 1 or refresh < batch or refresh % batch or not np.isfinite(lr) or lr <= 0:
         raise ValueError('Invalid learning settings')
-    if not provisional and (hands != 1_000_000 or not engine_merged()):
+    if not provisional and (hands != 1_000_000 or not (allow_unmerged_engine or engine_merged())):
         raise ValueError('Official run requires merged pinned engine and 1 million target hands')
     root = Path(root)
     folder = root/('provisional' if provisional else 'official')/mode
     config = dict(mode=mode, hands=hands, seed=42, hidden=hidden, lr=lr, batch=batch,
                   refresh=refresh, hours=hours, provisional=provisional,
+                  allow_unmerged_engine=allow_unmerged_engine,
                   engine_version=VERSION, engine_commit=ENGINE_COMMIT, engine_sha256=engine_hash(), dim=DIM)
     checkpoint = folder/'checkpoint.json'
     if resume:
@@ -134,7 +135,7 @@ def train(root, mode, hands=1_000_000, provisional=False, resume=False,
         save('running')
         with (folder/'training.jsonl').open('a', encoding='utf-8') as f:
             f.write(json.dumps(row, allow_nan=False)+'\n')
-        if completed % refresh == 0 or completed == hands:
+        if completed % (refresh*10) == 0 or completed == hands:
             print(f'{mode}: {completed}/{hands}, {time.time()-started:.1f}s', flush=True)
     status = 'completed' if completed == hands else 'time_limit'
     save(status)
@@ -184,12 +185,15 @@ def main():
     p.add_argument('--hands', type=int, default=1_000_000)
     p.add_argument('--provisional', action='store_true', help='Development only, not an official tournament run')
     p.add_argument('--resume', action='store_true')
+    p.add_argument('--allow-unmerged-engine', action='store_true',
+                   help='Explicitly start using the pinned PR engine; records this decision in run config')
     p.add_argument('--deals', type=int, default=10_000)
     args = p.parse_args()
     if args.command == 'train':
         if args.mode is None:
             p.error('train requires --mode')
-        train(args.root, args.mode, args.hands, args.provisional, args.resume)
+        train(args.root, args.mode, args.hands, args.provisional, args.resume,
+              allow_unmerged_engine=args.allow_unmerged_engine)
     else:
         evaluate(args.root, args.provisional, args.deals)
 

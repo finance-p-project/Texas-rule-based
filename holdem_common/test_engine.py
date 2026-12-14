@@ -326,9 +326,39 @@ def test_matches():
     return "duplicate match is reproducible and antisymmetric"
 
 
+def test_match_statistics():
+    # Recompute the paired mean and the 95% half-width in a separate loop (Welford's running variance).
+    n, seed = 256, 1000
+    a, b = RandomBot(), BOTS["tight"]()
+    deal_rng = random.Random(seed)
+    rng_a, rng_b = random.Random(seed * 1_000_003 + 1), random.Random(seed * 1_000_003 + 2)
+    mean = m2 = 0.0
+    for k in range(1, n + 1):
+        deal = new_deal(deal_rng)
+        first = play_hand((a, b), deal, (rng_a, rng_b))["profit"]
+        second = play_hand((b, a), deal, (rng_b, rng_a))["profit"]
+        x = (sum(first[:3]) + sum(second[3:])) / 2     # one paired sample per deal, in chips
+        delta = x - mean
+        mean += delta / k
+        m2 += delta * (x - mean)
+    half = 1.96 * (m2 / (n - 1) / n) ** 0.5
+    r = duplicate_match(RandomBot(), BOTS["tight"](), n, seed)
+    assert r["deals"] == n and abs(r["bb100"] - mean * 100 / BB) < 1e-9 and abs(r["ci95"] - half * 100 / BB) < 1e-9
+    assert r["ci95"] > 0
+    # An interval needs at least two deals.
+    for bad in (0, 1, -5, 2.0, True):
+        try:
+            duplicate_match(StationBot(), StationBot(), bad, seed)
+            raise AssertionError(f"n_deals={bad!r} must be rejected")
+        except ValueError:
+            pass
+    assert duplicate_match(StationBot(), StationBot(), 2, seed)["deals"] == 2
+    return "match statistics: paired mean and 95% half-width match an independent calculation"
+
+
 def main():
     tests = [test_hand_ranking, test_random_games, test_turn_order, test_pot_raise_amounts, test_masks, test_all_in,
-             test_showdown_and_split, test_information, test_policy_contract, test_matches]
+             test_showdown_and_split, test_information, test_policy_contract, test_matches, test_match_statistics]
     for t in tests:
         print("ok  ", t())
     print(f"PASS: {len(tests)} tests")

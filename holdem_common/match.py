@@ -44,8 +44,11 @@ class Timed:
 def duplicate_match(a, b, n_deals, seed):
     """Policy `a` against policy `b` over `n_deals` deals, each played twice with the teams swapped.
 
-    Returns a's result in BB/100. The 95% interval treats the two games of a deal as one paired sample.
+    Returns a's result in BB/100. The 95% interval treats the two games of a deal as one paired sample,
+    so at least two deals are required.
     """
+    if not isinstance(n_deals, int) or isinstance(n_deals, bool) or n_deals < 2:
+        raise ValueError(f"n_deals must be an integer of at least 2, got {n_deals!r}")
     deal_rng = random.Random(seed)
     rng_a, rng_b = random.Random(seed * 1_000_003 + 1), random.Random(seed * 1_000_003 + 2)
     total = total_sq = 0.0
@@ -57,7 +60,7 @@ def duplicate_match(a, b, n_deals, seed):
         total += x
         total_sq += x * x
     mean = total / n_deals
-    var = (total_sq - n_deals * mean * mean) / (n_deals - 1) if n_deals > 1 else 0.0
+    var = (total_sq - n_deals * mean * mean) / (n_deals - 1)
     scale = 100 / BB
     return {"bb100": mean * scale, "ci95": 1.96 * math.sqrt(max(var, 0.0) / n_deals) * scale,
             "deals": n_deals, "seed": seed}
@@ -96,6 +99,8 @@ def main():
     p.add_argument("--deals", type=int, default=10_000)
     p.add_argument("--seed", type=int, default=1000)
     args = p.parse_args()
+    if args.deals < 2:
+        p.error("--deals must be at least 2")
     t = time.time()
     res = league({n: cls() for n, cls in BOTS.items()}, args.deals, args.seed, timing=True)
     print_league(res)
