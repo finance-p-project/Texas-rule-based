@@ -1,0 +1,242 @@
+[
+  {
+    "path": "base/figures/learning_curves.png",
+    "bytes": 127182,
+    "sha256": "9d1753595bc0d89d54fc9c4738e5b4c1c52d1f9996ecbf500657125c5a40d49d"
+  },
+  {
+    "path": "base/figures/matchup_matrix.png",
+    "bytes": 48718,
+    "sha256": "e4b6882f57d76aad4bb713addab248a6940bdb19d57be8e85a5a9172f25eef60"
+  },
+  {
+    "path": "base/figures/ranking.png",
+    "bytes": 28379,
+    "sha256": "790051df17a082263f3d16e260917e72396a75bff6d7df751ecb6789dc51ccd8"
+  },
+  {
+    "path": "base/full_tables.zip",
+    "bytes": 724802,
+    "sha256": "e6ceda7ec5e1590900fbedec23116f2accd8dddd6289b02e2d6f21a072270ab7"
+  },
+  {
+    "path": "base/learning_curves.csv",
+    "bytes": 30346,
+    "sha256": "4bc3db3f15ac40938d289e93cfd0aeb92e12b7aa962055e6c7bdbf9990da957f"
+  },
+  {
+    "path": "base/matches.csv",
+    "bytes": 5934,
+    "sha256": "e831a0b019a52a6ab0be0118cc2a3e7fa701439bb2bb1a67b80042344e55dcb9"
+  },
+  {
+    "path": "base/matrix_summary.csv",
+    "bytes": 769,
+    "sha256": "09eb1dd62a4124fa1a55685c9790dbc660e5bf30562c95c3c4d785af3c484c8a"
+  },
+  {
+    "path": "base/opponent_counts.csv",
+    "bytes": 1264,
+    "sha256": "7e26fd709bafdd6c2d1e4ab55e963d38af0c77ecb47661f98ded27d89ccb7112"
+  },
+  {
+    "path": "base/rankings.csv",
+    "bytes": 243,
+    "sha256": "56a344c258d84ea124df9369bda2bf8e959dc6922fdd661ef7d35a699d3a2574"
+  },
+  {
+    "path": "base/rankings_by_seed.csv",
+    "bytes": 503,
+    "sha256": "37bc31c5e824840db2f37032f79ebc1c791de064854588750cb16772a88de474"
+  },
+  {
+    "path": "base/reference_by_seed.csv",
+    "bytes": 574,
+    "sha256": "116790b7fb6326834d38b00cd66609d35bb2dde9bc89fe8500ca9e7ef74504ed"
+  },
+  {
+    "path": "base/reference_scores.csv",
+    "bytes": 6164,
+    "sha256": "ee59848e94d400cbbf7694f14ed27e5b07bde9800c5afee47738328bb112e80b"
+  },
+  {
+    "path": "base/training_summary.csv",
+    "bytes": 2742,
+    "sha256": "1052bb60a70aa7a746997c76b834e759a7f9136a9c386888fbb99c9c141338e0"
+  },
+  {
+    "path": "extra_mix/figures/learning_curves.png",
+    "bytes": 89767,
+    "sha256": "069c0ee7a5678767e906ee9989973e52adb77b598c603ea7d0a13b7077a51ab3"
+  },
+  {
+    "path": "extra_mix/figures/matchup_matrix.png",
+    "bytes": 52338,
+    "sha256": "464fccf0992668396ad84d0dcfd6fb70ba1f6729f152f26f51d3cd07016bcaa5"
+  },
+  {
+    "path": "extra_mix/figures/ranking.png",
+    "bytes": 28208,
+    "sha256": "1540a28ddc03d9c73d86bcacff9667a79d0242a355987ad4042e8a2a56bff9af"
+  },
+  {
+    "path": "extra_mix/full_tables.zip",
+    "bytes": 819275,
+    "sha256": "b7b552b30e2795017c205e264c666db39d9c1c10132f6c44e1cb6a7627b195a7"
+  },
+  {
+    "path": "extra_mix/learning_curves.csv",
+    "bytes": 21645,
+    "sha256": "95df894eae9bab26cacf4cbf12872a46b25c2114ec137331aabb6eb42dd76bec"
+  },
+  {
+    "path": "extra_mix/matches.csv",
+    "bytes": 6284,
+    "sha256": "fdbc065bc37c2350f87dbf53c46a615d46bec389ad5436cc273cca999ac086e3"
+  },
+  {
+    "path": "extra_mix/matrix_summary.csv",
+    "bytes": 765,
+    "sha256": "1b70bcf822133ab0975bdaf3c542dedeeba7c3cdc879cb08dd76957c067d063b"
+  },
+  {
+    "path": "extra_mix/opponent_counts.csv",
+    "bytes": 1884,
+    "sha256": "d89256a562b7a55bf66cdd6c585053f2233cdd0a47db7e9a733cd975af68e61a"
+  },
+  {
+    "path": "extra_mix/rankings.csv",
+    "bytes": 245,
+    "sha256": "d41a6c3f89e4b3f4033f6c053d06bfc0e6e321df78ceceb6a57a762f195f168c"
+  },
+  {
+    "path": "extra_mix/rankings_by_seed.csv",
+    "bytes": 514,
+    "sha256": "fe60bea148ba08b94f75269f9785b16747f18d8bb81a20a82f086fe359accba4"
+  },
+  {
+    "path": "extra_mix/reference_by_seed.csv",
+    "bytes": 677,
+    "sha256": "2727ff392d59d69bd2eb23bc45a7f58ef931450cc5cedd22fba278ca7095b535"
+  },
+  {
+    "path": "extra_mix/reference_scores.csv",
+    "bytes": 6494,
+    "sha256": "c0dcf99a61d3e56877307bf241138d96aa86638939b7549fe4f4698e7b49dac9"
+  },
+  {
+    "path": "extra_mix/training_summary.csv",
+    "bytes": 2799,
+    "sha256": "cd416bf6d991eefb5d94ee37033c52c5ee9d9ccbbc99e3207dcd44c2092455d3"
+  },
+  {
+    "path": "extra_self/figures/learning_curves.png",
+    "bytes": 90586,
+    "sha256": "7be46661c92bc8d2cd5c7cf81db1380d0bc469ce5c3e24187c8db71095e740f6"
+  },
+  {
+    "path": "extra_self/figures/matchup_matrix.png",
+    "bytes": 51855,
+    "sha256": "792e6df0403988006c1efffeeca1c87ebb35d19855ac4eae034ecf6390d7efc3"
+  },
+  {
+    "path": "extra_self/figures/ranking.png",
+    "bytes": 28421,
+    "sha256": "09ec21bcab7c8721fcf77e8bee088805fa53f2204c9bd5c6c081b8ae40786986"
+  },
+  {
+    "path": "extra_self/full_tables.zip",
+    "bytes": 804976,
+    "sha256": "69ba7ff9e9c6c24bb1896ee4bc869a0ba6002c2dc72c08ee986ac28e06b73754"
+  },
+  {
+    "path": "extra_self/learning_curves.csv",
+    "bytes": 21828,
+    "sha256": "cd44d4b7dcee3c4b230150115b834eba6d1ef33d3fc52146c9537a0ce956fe5d"
+  },
+  {
+    "path": "extra_self/matches.csv",
+    "bytes": 6246,
+    "sha256": "7155c8241e5e34cb36cd492838e75fb2ce934a759dbb336d7809a3232e192efd"
+  },
+  {
+    "path": "extra_self/matrix_summary.csv",
+    "bytes": 772,
+    "sha256": "8bc064625bf5a203165cd3a1c7cdc0036506b9c92871cc9709c65392b0240b38"
+  },
+  {
+    "path": "extra_self/opponent_counts.csv",
+    "bytes": 1724,
+    "sha256": "104b75361d4b7eca70134dc221b6c7b1141d9873842853315878b1b20e334e4a"
+  },
+  {
+    "path": "extra_self/rankings.csv",
+    "bytes": 232,
+    "sha256": "20b1fe4267fd052be73e7e1724d1d883332dd0a640410289e3ef3e545191598a"
+  },
+  {
+    "path": "extra_self/rankings_by_seed.csv",
+    "bytes": 515,
+    "sha256": "337f6c30a42ddee95ab07f499d25440e2eeb6144350f60712e969d7458c036b4"
+  },
+  {
+    "path": "extra_self/reference_by_seed.csv",
+    "bytes": 710,
+    "sha256": "e0000421022188e7a428903f09bb6ee52a21fd22822f660f699de80d5c1ee61f"
+  },
+  {
+    "path": "extra_self/reference_scores.csv",
+    "bytes": 6622,
+    "sha256": "2fc0f04a26edeff989fa44a28dfa5580fb60c4eaf0f77c736f6384c77549531d"
+  },
+  {
+    "path": "extra_self/training_summary.csv",
+    "bytes": 2831,
+    "sha256": "51d54c824f7d35fdaf7a5645eff0ed385b6568cd783f3a943c25c54ad70f32d1"
+  },
+  {
+    "path": "figures/continuation_curves.png",
+    "bytes": 189142,
+    "sha256": "19c01f1c9d46580f844c5b03f8026981ec76073646582a0bf74974b53c1b63bb"
+  },
+  {
+    "path": "figures/experiment_comparison.png",
+    "bytes": 76357,
+    "sha256": "dfcbb54e3f5460ee8581810bc24eadd3a5ec05a8e02bb91eb00540425c469d4e"
+  },
+  {
+    "path": "figures/improvement.png",
+    "bytes": 73645,
+    "sha256": "4f4d04456b64df71c56948da795c776028df2849290c940129a7117dcdca4b7e"
+  },
+  {
+    "path": "improvement.csv",
+    "bytes": 772,
+    "sha256": "42f3feb8f8a1989feab4f7ac2ce2add434ab026d99b5cce4b01430e73948f493"
+  },
+  {
+    "path": "improvement_by_seed.csv",
+    "bytes": 2571,
+    "sha256": "681ca674dbcc287858c952355eaf47bfad8ef30e70ba04fcf268f4a381a869e8"
+  },
+  {
+    "path": "rankings_all.csv",
+    "bytes": 688,
+    "sha256": "c504108cb33317ca284257c5d3c809c2cde8c2764b92e1cc5cd4802e4359d82d"
+  },
+  {
+    "path": "reference_by_seed.csv",
+    "bytes": 1879,
+    "sha256": "303e6fa553298ebc899f3c2a9c0676e0adc08d596168b622dc18bbcda0f064a9"
+  },
+  {
+    "path": "reference_comparison.csv",
+    "bytes": 661,
+    "sha256": "3a3d8f51f7cbb983f790af683747a1d8b406d062853fdd754c306f52ce54f89b"
+  },
+  {
+    "path": "settings.json",
+    "bytes": 1339,
+    "sha256": "2415265c47198259378f73c0c20034452b1a6593c6244ff56b7d0eb5d37928f5"
+  }
+]

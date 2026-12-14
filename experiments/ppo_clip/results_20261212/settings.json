@@ -1,0 +1,55 @@
+{
+  "base": 100000,
+  "extra": 50000,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "eval": 5000,
+  "reference_eval": 1000,
+  "hidden": 32,
+  "batch_size": 128,
+  "snapshot_interval": 1024,
+  "lr": 0.001,
+  "curve_interval": 20000,
+  "curve_eval": 128,
+  "progress_interval": 5000,
+  "eval_seed": 2000000000,
+  "reference_seed": 2500000000,
+  "curve_seed": 3000000000,
+  "format": "ppo-three-stage-v1",
+  "treatments": {
+    "A": {
+      "shared_policy": false,
+      "team_reward": false,
+      "private": false
+    },
+    "B": {
+      "shared_policy": false,
+      "team_reward": false,
+      "private": true
+    },
+    "C": {
+      "shared_policy": true,
+      "team_reward": true,
+      "private": false
+    },
+    "D": {
+      "shared_policy": true,
+      "team_reward": true,
+      "private": true
+    }
+  },
+  "source_commit": "293a9afa9c283e17bac5c16deea3382031b9cb9b",
+  "ppo_commit": "5bc8949da001fc9308a55f65ae25fdfe622ce4ac",
+  "algorithm": "ppo-clip",
+  "clip_ratio": 0.2,
+  "update_epochs": 4,
+  "minibatch_size": 512,
+  "extra_self_opponent": "fixed same-type baseline snapshot throughout the additional stage",
+  "extra_mix_opponent": "four fixed baseline types, randomized balanced blocks of four",
+  "reference_pool": "next independent baseline training seed in requested seed order; same seed if only one"
+}
