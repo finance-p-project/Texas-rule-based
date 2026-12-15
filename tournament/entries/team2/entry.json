@@ -1,0 +1,22 @@
+{
+  "team": 2,
+  "team_name": "V4-PPO-C",
+  "algorithm": "PPO-Clip",
+  "type": "C",
+  "trained_hands": 1000000,
+  "total_training_hands": 6000000,
+  "seed": 42,
+  "code_commit": "e06219e8a4d89e4ec1546f9a0723a0f20f68fd8b",
+  "engine_version": "1.0.0",
+  "reward": "r_i = (팀원 3명의 최종 순손익 합) / (3 × BB), 판 종료 시 동일한 보상 지급",
+  "critic": "공유 Critic 1개, Actor와 338→128→64 tanh 은닉층 공유, 가치 출력 1개. 자신 카드 및 공개 정보만 사용, 게임 중 Critic 미사용.",
+  "central_coordinator": false,
+  "hardware": {
+    "cpu": "11th Gen Intel Core i5-11300H",
+    "cores": 4,
+    "threads": 1,
+    "concurrent_runs": 4,
+    "ram_gb": 16,
+    "run_hours": 2.059184166666665
+  }
+}
