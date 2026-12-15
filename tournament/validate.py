@@ -86,7 +86,10 @@ def main(argv=None):
     one_thread()
     todo = [f for f in entries.folders(args.root) if not args.only or f.name in args.only]
     if not todo:
-        raise SystemExit("no entries to check")
+        if args.only:
+            raise SystemExit(f"no entry named {args.only}")
+        print("no entries yet (entries/team<N>/); nothing to check")
+        return 0
     t0 = time.time()
     results = [validate(f, args.deals) for f in todo]
     args.out.parent.mkdir(parents=True, exist_ok=True)
