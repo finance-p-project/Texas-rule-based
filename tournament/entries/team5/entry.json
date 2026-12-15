@@ -1,0 +1,22 @@
+{
+  "team": 5,
+  "team_name": "MAPPO-A",
+  "algorithm": "MAPPO",
+  "type": "A",
+  "trained_hands": 999424,
+  "total_training_hands": 6635520,
+  "seed": 42,
+  "code_commit": "a77bde62ec3da01aff3615eed1ad505ffcb06f30",
+  "engine_version": "1.0.0",
+  "reward": "r = 자기 순손익 / BB(2칩), 판 종료 시 1회 지급. 학습 중에만 보상 이동 표준편차로 나눠 스케일 조정",
+  "critic": "선수별 개별 critic 3개(actor와 분리), MLP 256-256 tanh. 입력 767차원 = actor 입력 432 + 다른 5명 손패. 학습 전용(MAPPO), 게임 중 미사용",
+  "central_coordinator": false,
+  "hardware": {
+    "cpu": "13th Gen Intel Core i5-1340P",
+    "cores": 12,
+    "threads": 1,
+    "concurrent_runs": 3,
+    "ram_gb": 15.7,
+    "run_hours": 0.8
+  }
+}

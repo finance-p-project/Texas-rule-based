@@ -1,0 +1,40 @@
+{
+  "type": "E",
+  "shared": false,
+  "reward": "team",
+  "share": true,
+  "critic": "all hole cards (MAPPO, training only)",
+  "seed": 42,
+  "update": 245,
+  "trained_hands": 1003520,
+  "eval_hands": 184320,
+  "train_seconds": 2967.9513765001175,
+  "stopped_by_time_limit": false,
+  "engine_version": "1.0.0",
+  "final_eval": {
+    "vs_random_bb100": 784.6595833333334,
+    "vs_random_ci95": 63.95302320342939,
+    "vs_tight_bb100": 17.345,
+    "vs_tight_ci95": 20.764044236510156,
+    "vs_station_bb100": 1920.0497083333332,
+    "vs_station_ci95": 88.47931557885451,
+    "vs_bots_bb100": 907.3514305555556,
+    "eval_hands": 61440
+  },
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 16,
+    "torch_threads": 1,
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.0rc2",
+    "torch": "2.12.1+cpu",
+    "ram_gb": 15.7,
+    "concurrent_runs": 3
+  },
+  "submitted": {
+    "update": 244,
+    "trained_hands": 999424,
+    "train_seconds": 2956.3945003001136,
+    "note": "final_policy.pt is the policy after update 244 (999,424 hands), exported from the run's checkpoint with holdem_mappo.export. The run's update 245 (hands 999,425-1,003,520) and its final evaluation are not part of the submitted policy."
+  }
+}

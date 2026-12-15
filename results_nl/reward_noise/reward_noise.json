@@ -1,0 +1,74 @@
+{
+ "A": {
+  "std_own": 7.654862038754346,
+  "std_team_x3": 10.294830824895802,
+  "corr_own_team": 0.4482455113761461,
+  "corr_own_rest": -0.3136940294464149,
+  "own_share_of_team_var": 0.5528869094686099,
+  "sample_multiplier": 1.8086881473846417,
+  "fold_first_rate": 0.6920091757360424,
+  "fold_first_std_own": 0.3246376777673125,
+  "fold_first_std_team_x3": 8.552062634115964,
+  "decisions": 115958
+ },
+ "B": {
+  "std_own": 8.119868036554328,
+  "std_team_x3": 12.62744758987277,
+  "corr_own_team": 0.5183480631008966,
+  "corr_own_rest": -0.14427740529928113,
+  "own_share_of_team_var": 0.4134916968121012,
+  "sample_multiplier": 2.418428248280932,
+  "fold_first_rate": 0.6498342172225602,
+  "fold_first_std_own": 0.30203167417828225,
+  "fold_first_std_team_x3": 10.95488124099954,
+  "decisions": 116719
+ },
+ "C": {
+  "std_own": 12.851929804073635,
+  "std_team_x3": 17.153430715042564,
+  "corr_own_team": 0.4448938178385583,
+  "corr_own_rest": -0.3217553656911285,
+  "own_share_of_team_var": 0.5613512631621265,
+  "sample_multiplier": 1.781415782992877,
+  "fold_first_rate": 0.4580969321946737,
+  "fold_first_std_own": 0.31872057854769065,
+  "fold_first_std_team_x3": 13.186707350797533,
+  "decisions": 118619
+ },
+ "D": {
+  "std_own": 19.733650839558038,
+  "std_team_x3": 24.268405086821122,
+  "corr_own_team": 0.4099299897689153,
+  "corr_own_rest": -0.4043209648518259,
+  "own_share_of_team_var": 0.6611993352175511,
+  "sample_multiplier": 1.5124032144874662,
+  "fold_first_rate": 0.4600317315644674,
+  "fold_first_std_own": 0.2887197487104216,
+  "fold_first_std_team_x3": 17.09351743666752,
+  "decisions": 118494
+ },
+ "E": {
+  "std_own": 19.24837665555772,
+  "std_team_x3": 23.92192216470414,
+  "corr_own_team": 0.41425686561350744,
+  "corr_own_rest": -0.3941853944059193,
+  "own_share_of_team_var": 0.6474348471539189,
+  "sample_multiplier": 1.5445569610532002,
+  "fold_first_rate": 0.7003200237183791,
+  "fold_first_std_own": 0.3001749580832432,
+  "fold_first_std_team_x3": 18.207939771753004,
+  "decisions": 114679
+ },
+ "F": {
+  "std_own": 15.00956030844052,
+  "std_team_x3": 20.165242853113988,
+  "corr_own_team": 0.4478226475817427,
+  "corr_own_rest": -0.3147633489565073,
+  "own_share_of_team_var": 0.5540245721519497,
+  "sample_multiplier": 1.8049740936864707,
+  "fold_first_rate": 0.6006730325754599,
+  "fold_first_std_own": 0.2690181484552851,
+  "fold_first_std_team_x3": 16.177346029436464,
+  "decisions": 117082
+ }
+}

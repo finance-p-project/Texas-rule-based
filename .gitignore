@@ -3,4 +3,5 @@ __pycache__/
 .venv/
 .vscode/
 .DS_Store
+runs_nl*/
 tournament_out/
