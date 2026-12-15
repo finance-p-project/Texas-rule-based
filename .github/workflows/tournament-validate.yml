@@ -1,0 +1,46 @@
+name: tournament-validate
+
+# Checks every entry (rule fields, loading, legal play, reproducibility, act() time) on each pull request
+# that touches the tournament or the engine. Results appear in the run's summary.
+on:
+  pull_request:
+    paths:
+      - "tournament/**"
+      - "holdem_common/**"
+      - ".github/workflows/tournament-*.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: tournament/requirements.txt
+      - name: Install CPU-only torch and numpy
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.12.1
+          pip install -r tournament/requirements.txt
+      - name: Engine tests
+        run: python -m holdem_common.test_engine
+      - name: Check entry records
+        run: python -m tournament.entries --check
+      - name: Validate entries
+        run: python -m tournament.validate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validate
+          path: tournament_out/validate.json
+          if-no-files-found: ignore
