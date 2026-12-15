@@ -61,12 +61,12 @@
 
   <h2>순위</h2>
   <div class="scroll"><table id="standings"></table></div>
-  <p class="note">순위는 각 팀이 치른 대진의 평균 BB/100(100판당 딴 빅블라인드)입니다. 공통 규칙(PR 11) 8번을 따릅니다.</p>
+  <p class="note">순위는 각 팀이 치른 대진의 평균 BB/100(100판당 딴 빅블라인드)입니다. 대진마다 10만 판씩 3판(시드 3개)을 치르고, 세 판을 합친 값으로 비교합니다. 공통 규칙(PR 11) 8번을 따릅니다.</p>
 
   <h2>대진표</h2>
   <div class="scroll"><div class="grid" id="matrix"></div></div>
   <div class="legend"><span>행 팀이 짐</span><span class="bar"></span><span>행 팀이 이김</span>
-    <span>· 점선 칸: 95% 구간이 0을 포함(우세 여부 불확실)</span></div>
+    <span>· 칸: 3판 합산 BB/100, 95% 구간, 판 승패 · 점선 칸: 95% 구간이 0을 포함(우세 여부 불확실)</span></div>
 
   <h2>참가 정책</h2>
   <div class="scroll"><table id="entries"></table></div>
@@ -97,7 +97,7 @@ const typeName = { A: "개별·개인·비공유", B: "개별·개인·공유", 
 fetch("data/results.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
   const m = d.meta;
   document.getElementById("meta").innerHTML =
-    `엔진 ${m.engine_version} · 평가 시드 ${m.seed} · 대진당 ${m.deals.toLocaleString()} 배분(자리 바꿔 ${(2 * m.deals).toLocaleString()}판) · ` +
+    `엔진 ${m.engine_version} · 대진당 ${m.rounds}판전(판마다 ${(2 * m.deals_per_round).toLocaleString()}판) · 평가 시드 ${m.seeds.join(", ")} · ` +
     `평가 ${m.evaluation_hands.toLocaleString()}판 · 커밋 <code>${esc((m.commit || "").slice(0, 7))}</code> · ${m.generated}`;
 
   const st = document.getElementById("standings");
@@ -122,8 +122,10 @@ fetch("data/results.json").then(r => { if (!r.ok) throw new Error(r.status); ret
         const v = d.matrix[x][y], bg = color(v.bb100, lim);
         c.className = "cell" + (v.uncertain ? " unsure" : "");
         c.style.background = bg; c.style.color = ink(bg);
-        c.innerHTML = `<div class="v">${fmt(v.bb100)}</div><div class="ci">±${v.ci95.toFixed(1)}</div>`;
-        hover(c, `${name[x]} 대 ${name[y]}: ${fmt(v.bb100, 2)} ± ${v.ci95.toFixed(2)} BB/100` + (v.uncertain ? " (우세 여부 불확실)" : ""));
+        const n = v.rounds.length;
+        c.innerHTML = `<div class="v">${fmt(v.bb100)}</div><div class="ci">±${v.ci95.toFixed(1)} · ${v.round_wins}승 ${n - v.round_wins}패</div>`;
+        hover(c, `${name[x]} 대 ${name[y]}: ${fmt(v.bb100, 2)} ± ${v.ci95.toFixed(2)} BB/100` + (v.uncertain ? " (우세 여부 불확실)" : "") +
+          ` · 판별 ${v.rounds.map(r => fmt(r, 1)).join(" / ")}`);
       }
       grid.appendChild(c);
     });

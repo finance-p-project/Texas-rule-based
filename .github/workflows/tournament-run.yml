@@ -2,7 +2,8 @@ name: tournament-run
 
 # The tournament (PR 11 rules, section 8). Started by hand after the submission deadline:
 #   Actions tab -> tournament-run -> Run workflow, with the tournament seed announced after the deadline.
-# Every pairing runs as its own job on one machine type; the results are combined and published to GitHub Pages.
+# Each pairing is played in 3 rounds (seeds seed, seed+1, seed+2) of 50,000 deals = 100,000 hands each.
+# Every (pairing, round) runs as its own job on one machine type; the results are combined and published to GitHub Pages.
 on:
   workflow_dispatch:
     inputs:
@@ -10,7 +11,7 @@ on:
         description: "Tournament seed (announced after the deadline; not 42 or 1000)"
         required: true
       deals:
-        description: "Deals per pairing (rules: 50000; each deal is played twice)"
+        description: "Deals per round (50000 = 100,000 hands; 3 rounds per pairing)"
         required: true
         default: "50000"
 
@@ -60,16 +61,17 @@ jobs:
         run: |
           pip install --index-url https://download.pytorch.org/whl/cpu torch==2.12.1
           pip install -r tournament/requirements.txt
-      - name: Play ${{ matrix.a }} vs ${{ matrix.b }}
+      - name: Play ${{ matrix.a }} vs ${{ matrix.b }}, round ${{ matrix.round }}
         env:  # passed through env, never pasted into the script
           A: ${{ matrix.a }}
           B: ${{ matrix.b }}
           SEED: ${{ inputs.seed }}
           DEALS: ${{ inputs.deals }}
-        run: python -m tournament.run_pair --a "$A" --b "$B" --seed "$SEED" --deals "$DEALS"
+          ROUND: ${{ matrix.round }}
+        run: python -m tournament.run_pair --a "$A" --b "$B" --seed "$SEED" --round "$ROUND" --deals "$DEALS"
       - uses: actions/upload-artifact@v4
         with:
-          name: pair-${{ matrix.a }}-vs-${{ matrix.b }}
+          name: pair-${{ matrix.a }}-vs-${{ matrix.b }}-r${{ matrix.round }}
           path: tournament_out/pairs/
 
   aggregate:

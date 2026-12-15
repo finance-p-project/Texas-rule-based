@@ -1,7 +1,7 @@
 """Tournament entries: one folder per team under tournament/entries/ (folders starting with "_" are ignored).
 
     python -m tournament.entries --check        # check every entry.json (no policies loaded)
-    python -m tournament.entries --pairs        # JSON list of all pairings, for the workflow matrix
+    python -m tournament.entries --pairs        # JSON list of all (pairing, round), for the workflow matrix
 
 Each folder holds
     entry.json   team record (see entries/_template/entry.json and README.md)
@@ -98,9 +98,9 @@ def fingerprint(folder):
     return out
 
 
-def pairs(root=ROOT):
+def pairs(root=ROOT, rounds=1):
     names = [f.name for f in folders(root)]
-    return [{"a": a, "b": b} for a, b in itertools.combinations(names, 2)]
+    return [{"a": a, "b": b, "round": k} for a, b in itertools.combinations(names, 2) for k in range(rounds)]
 
 
 def main(argv=None):
@@ -110,7 +110,8 @@ def main(argv=None):
     p.add_argument("--pairs", action="store_true")
     args = p.parse_args(argv)
     if args.pairs:
-        print(json.dumps(pairs(args.root)))
+        from .run_pair import ROUNDS
+        print(json.dumps(pairs(args.root, ROUNDS)))
         return 0
     bad = 0
     for f in folders(args.root):
