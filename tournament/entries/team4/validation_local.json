@@ -1,0 +1,24 @@
+{
+  "scope": "local smoke test, not the GitHub official common-device inference timing",
+  "validation_hands": 2000,
+  "additional_frozen_policy_check_hands": 5,
+  "results": [
+    {
+      "entry": "team4",
+      "ok": true,
+      "problems": [],
+      "team": 4,
+      "team_name": "A2C-A",
+      "algorithm": "A2C (5-step, NumPy)",
+      "type": "A",
+      "smoke_bb100": {
+        "random": 185.1,
+        "tight": -20.0,
+        "station": 262.1
+      },
+      "act_ms_mean": 0.03168085468751025,
+      "act_ms_worst": 2.1057099999666207,
+      "act_calls": 5220
+    }
+  ]
+}
