@@ -1,0 +1,67 @@
+{
+  "status": "COMMON_ENGINE_TRAINED_RECOVERY_V1",
+  "smoke": false,
+  "seed": 1000,
+  "deals_per_match": 10000,
+  "evaluation_hands": 660000,
+  "training_updates": 0,
+  "training_hands": 0,
+  "representative_candidate": "B",
+  "tied_top_candidates": [],
+  "ranking": [
+    {
+      "mode": "B",
+      "internal_mean_bb100": 145.96095833333334,
+      "bot_mean_bb100": 364.02861111111116,
+      "random": 535.9427083333334,
+      "tight": -83.81541666666668,
+      "calling": 639.9585416666667,
+      "rank": 1
+    },
+    {
+      "mode": "A",
+      "internal_mean_bb100": 40.791125,
+      "bot_mean_bb100": 258.7860416666667,
+      "random": 406.48625000000004,
+      "tight": -69.80499999999999,
+      "calling": 439.676875,
+      "rank": 2
+    },
+    {
+      "mode": "C",
+      "internal_mean_bb100": -9.799624999999997,
+      "bot_mean_bb100": 673.7217222222222,
+      "random": 959.0792499999999,
+      "tight": -97.97125000000003,
+      "calling": 1160.057166666667,
+      "rank": 3
+    },
+    {
+      "mode": "D",
+      "internal_mean_bb100": -33.50395833333333,
+      "bot_mean_bb100": 519.3924722222223,
+      "random": 745.8840416666666,
+      "tight": -117.09958333333334,
+      "calling": 929.3929583333338,
+      "rank": 4
+    },
+    {
+      "mode": "F",
+      "internal_mean_bb100": -46.724374999999995,
+      "bot_mean_bb100": 579.1125000000001,
+      "random": 872.259,
+      "tight": -37.833541666666676,
+      "calling": 902.9120416666668,
+      "rank": 5
+    },
+    {
+      "mode": "E",
+      "internal_mean_bb100": -96.724125,
+      "bot_mean_bb100": 452.0816805555557,
+      "random": 676.7900416666669,
+      "tight": -138.66333333333333,
+      "calling": 818.1183333333333,
+      "rank": 6
+    }
+  ]
+}

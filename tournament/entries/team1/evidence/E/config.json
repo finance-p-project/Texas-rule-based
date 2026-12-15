@@ -1,0 +1,88 @@
+{
+  "mode": "E",
+  "smoke": false,
+  "target": 1000000,
+  "warmup": 10000,
+  "seed": 42,
+  "alpha": 0.2,
+  "batch": 64,
+  "lr": 0.0003,
+  "epochs": 4,
+  "minibatch": 256,
+  "clip": 0.2,
+  "entropy": 0.01,
+  "value_coef": 0.5,
+  "grad_clip": 1.0,
+  "gamma_effective": 1.0,
+  "reward": "team/300",
+  "pool_size": 8,
+  "refresh_updates": 10,
+  "warmup_mix": {
+    "random": 0.4,
+    "calling": 0.2,
+    "aggressive": 0.2,
+    "passive": 0.2
+  },
+  "main_mix": {
+    "snapshot": 0.25,
+    "historical": 0.25,
+    "random": 0.15,
+    "calling": 0.15,
+    "aggressive": 0.1,
+    "passive": 0.1
+  },
+  "torch": "2.15.0+cpu",
+  "threads": 1,
+  "concurrent_runs": 2,
+  "device": "cpu",
+  "time_limit_seconds": 43200,
+  "shutdown_margin_seconds": 30,
+  "engine_version": "1.0.0",
+  "engine_commit": "1d19a95dac150e972baf20dfd3a4199f5768d221",
+  "engine_hashes": {
+    "holdem_common/README.md": "c5168ca9f3801010579d7f0e7af9026ff7d5e107f9f3a80ddc0bad9ddd946f45",
+    "holdem_common/__init__.py": "8d0e14d05f8a044e8a31884c5ae2b5d2612ec89789c60f720f3e80343e45bedf",
+    "holdem_common/bots.py": "3ef48e727b84ba5ac4d15c00cf29619a2dd8e722bd70c747ed29f2f4aab87262",
+    "holdem_common/engine.py": "69e98d28b6936db50c3b5fc0b0804958599d05ad4caaee3712104182454a427e",
+    "holdem_common/hand_rank.py": "cb9e2c8b3650d288c14a55efdda044dcfa076e3d7b99907c2c0a357d8844dddd",
+    "holdem_common/match.py": "f73933ce7b6591ce49d1dca0100840fc87bfd887b1be377a078860f0d95fd80c",
+    "holdem_common/test_engine.py": "325e0fa090f9af9155d59db07f77f15bc5b41657f4a6ec475604ebb2c498a610"
+  },
+  "source_hashes": {
+    "__init__.py": "527d984edcc10f66842abf09dd262b456955c607ffaa2af5fdd90660ca742a59",
+    "main_train.py": "cfb8edf79c0ed8f1fd5168cba5d2493da988d3193bf36d04c4e961c6dccb43c3",
+    "model.py": "69e9b67846476427b9e2a2219f4b1d9368db069085bd3ef01ad114f127c0ea9f",
+    "observation.py": "5e178919f7b204d3c5f7129e56d62f72213abc7162024e1e4960848e948f258d",
+    "optimizer.py": "230dad93df4ab24a7c1966019753b35c400fed3d452c9ff83c91acbcd2c14ecb",
+    "policy.py": "8319d8c3141755c97cb3f0d2502f47dbbf36442ddaac37a4aef37c6aece23a94",
+    "preflight.py": "c0f2a0cc2be86a0f7480dbbcbc6e6dc5b2b746b4efe5c970a37ef4ef8fd462ad",
+    "stage2.py": "5c872709fcde78680f742d5a34e18ce23536226ac5f05f08461db7c03ec240d5",
+    "stage3.py": "831203e6ac2385147c0eb40de251b552a8328fe21fc925cbc2a891bbbc6c41ce"
+  },
+  "cpu": "Intel64 Family 6 Model 70 Stepping 1, GenuineIntel",
+  "physical_cores": 4,
+  "logical_cpus": 8,
+  "ram_gib": 7.891635894775391,
+  "architecture": {
+    "mode": "E",
+    "local_agents": 3,
+    "local_input": 325,
+    "central_input": null,
+    "central_signal": 0,
+    "hidden": [
+      79,
+      79
+    ],
+    "actions": 4,
+    "actor_critic": "shared local trunk, separate actor and value heads",
+    "parameters": 97422
+  },
+  "recovery": {
+    "checkpoint_hands": 0,
+    "prior_actual_hands": 0,
+    "lost_hands": 0,
+    "prior_elapsed_seconds": 0.0,
+    "target": 1000000
+  },
+  "recovery_sha256": "748cb69340e99c9af9093c749c8edabb5194c889ee5802a4013eeedab3b4c536"
+}

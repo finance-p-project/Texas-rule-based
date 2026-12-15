@@ -1,0 +1,18 @@
+{
+  "mode": "D",
+  "hands": 996800,
+  "actual_training_hands": 1000000,
+  "lost_hands": 3200,
+  "updates": 15575,
+  "elapsed_seconds": 6162.2970000000205,
+  "stop_reason": "hand_limit",
+  "opponent_counts": {
+    "passive": 100680,
+    "calling": 150020,
+    "random": 152020,
+    "aggressive": 100680,
+    "snapshot": 246700,
+    "historical": 246700
+  },
+  "smoke": false
+}

@@ -1,0 +1,25 @@
+D {'hands': 6400, 'update': 100, 'bb100': 1183.203125, 'policy_loss': -0.0001279536082264135, 'value_loss': 0.4079675295960314, 'entropy': 1.0316373295657082, 'anchor_kl': 0.00043151260020756675, 'approx_old_kl': 2.1435971949037036e-05, 'clip_fraction': 0.0, 'grad_norm': 0.20708095698755505, 'total_loss': 0.19362573317135243, 'elapsed_seconds': 37.484000000025844, 'hands_per_second': 170.73951552650698}
+D {'hands': 12800, 'update': 200, 'bb100': -957.6171875, 'policy_loss': 0.00011288571970264903, 'value_loss': 0.3752463193750193, 'entropy': 1.0061569213867188, 'anchor_kl': 0.00011660908477697448, 'approx_old_kl': 2.8276278567408384e-06, 'clip_fraction': 0.0, 'grad_norm': 0.19937559589743614, 'total_loss': 0.1776977889239788, 'elapsed_seconds': 74.73400000002584, 'hands_per_second': 171.2741188748839}
+D {'hands': 19200, 'update': 300, 'bb100': 683.984375, 'policy_loss': 0.00010871246110561282, 'value_loss': 0.3348477906150411, 'entropy': 0.9879600523516189, 'anchor_kl': 0.001292014666171943, 'approx_old_kl': 6.748262301895969e-06, 'clip_fraction': 0.0, 'grad_norm': 0.13009257776330607, 'total_loss': 0.1579114193486613, 'elapsed_seconds': 119.0, 'hands_per_second': 161.34453781512605}
+D {'hands': 25600, 'update': 400, 'bb100': -729.296875, 'policy_loss': -0.0011091903947732028, 'value_loss': 0.4265262366217725, 'entropy': 0.9429087104166255, 'anchor_kl': 0.0005277212365078466, 'approx_old_kl': 6.317180197905091e-05, 'clip_fraction': 0.0, 'grad_norm': 0.19101378584609313, 'total_loss': 0.2028303809244843, 'elapsed_seconds': 163.64000000001397, 'hands_per_second': 156.440967978476}
+D {'hands': 32000, 'update': 500, 'bb100': 489.0625, 'policy_loss': -0.00013160276412963866, 'value_loss': 0.4568648681640625, 'entropy': 0.979380615234375, 'anchor_kl': 0.001795513480901718, 'approx_old_kl': 1.1848807334899903e-06, 'clip_fraction': 0.0, 'grad_norm': 0.14347223192453384, 'total_loss': 0.21886613592505455, 'elapsed_seconds': 206.76500000001397, 'hands_per_second': 154.76507145792488}
+D {'hands': 38400, 'update': 600, 'bb100': 368.75, 'policy_loss': -0.00011597394943237305, 'value_loss': 0.5623222212357954, 'entropy': 0.8027193060788241, 'anchor_kl': 0.002895435118539767, 'approx_old_kl': 0.00025695700537074696, 'clip_fraction': 0.0, 'grad_norm': 0.39690445558591325, 'total_loss': 0.27359701883386484, 'elapsed_seconds': 250.07800000000861, 'hands_per_second': 153.55209174736953}
+D {'hands': 44800, 'update': 700, 'bb100': -1354.6875, 'policy_loss': -0.0007159397663439021, 'value_loss': 0.4448400665731991, 'entropy': 0.9153635475565406, 'anchor_kl': 0.0008209812932524501, 'approx_old_kl': 0.00011431192979216576, 'clip_fraction': 0.0, 'grad_norm': 0.3012993322575794, 'total_loss': 0.21271463538355687, 'elapsed_seconds': 293.01500000001397, 'hands_per_second': 152.89319659402372}
+D {'hands': 51200, 'update': 800, 'bb100': -1110.15625, 'policy_loss': -0.0007983435627440332, 'value_loss': 0.6131769603406879, 'entropy': 0.8169802528032115, 'anchor_kl': 0.0129784387601933, 'approx_old_kl': 7.563711367022823e-05, 'clip_fraction': 0.0, 'grad_norm': 0.23361844170681187, 'total_loss': 0.30021603478932046, 'elapsed_seconds': 337.0470000000205, 'hands_per_second': 151.90759745672528}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\±è»ó¿±\NashPG_official\nashpg_common_check\main_train.py", line 222, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "C:\Users\±è»ó¿±\NashPG_official\nashpg_common_check\main_train.py", line 220, in main
+    if a.worker: raise SystemExit(worker(a.worker,a.smoke,a.resume))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\±è»ó¿±\NashPG_official\nashpg_common_check\main_train.py", line 146, in worker
+    write_json(out/'ledger.json',dict(status='running',completed_hands=trainer.n,reserved_upper=trainer.n,elapsed_seconds=spent()))
+  File "C:\Users\±è»ó¿±\NashPG_official\nashpg_common_check\stage2.py", line 22, in write_json
+    tmp=path.with_suffix('.tmp'); tmp.write_text(json.dumps(obj,indent=2,allow_nan=False),encoding='utf8'); tmp.replace(path)
+                                                                                                            ^^^^^^^^^^^^^^^^^
+  File "C:\Users\±è»ó¿±\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1188, in replace
+    os.replace(self, target)
+PermissionError: [WinError 5] ¾×¼¼½º°¡ °ÅºÎµÇ¾ú½À´Ï´Ù: 'C:\\Users\\±è»ó¿±\\NashPG_official\\results\\nashpg_common_main_v1\\D\\ledger.tmp' -> 'C:\\Users\\±è»ó¿±\\NashPG_official\\results\\nashpg_common_main_v1\\D\\ledger.json'

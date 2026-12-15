@@ -1,0 +1,16 @@
+{
+  "mode": "B",
+  "hands": 1000000,
+  "updates": 15625,
+  "elapsed_seconds": 6460.719000000012,
+  "stop_reason": "hand_limit",
+  "opponent_counts": {
+    "passive": 101000,
+    "calling": 150500,
+    "random": 152500,
+    "aggressive": 101000,
+    "snapshot": 247500,
+    "historical": 247500
+  },
+  "smoke": false
+}

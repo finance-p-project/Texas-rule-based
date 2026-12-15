@@ -1,0 +1,14 @@
+{
+  "a": "D",
+  "b": "station",
+  "bb100": 929.3929583333338,
+  "ci95_low": 829.4442747110977,
+  "ci95_high": 1029.34164195557,
+  "deals": 10000,
+  "hands": 20000,
+  "seed": 1000,
+  "elapsed_seconds": 64.77666099998169,
+  "a_act_ms": 0.7369242271537815,
+  "b_act_ms": 0.000549742651407758,
+  "status": "COMMON_ENGINE_TRAINED_RECOVERY_V1"
+}
