@@ -38,3 +38,7 @@ A~F 각각 시드 42로 100만 판 학습했고, 검증 시드 1000으로 내부
 최신 main의 대회 검사 코드를 임시 작업 공간에 모아 제출 양식과 `tournament.validate --only team4`를 실행했고 통과했습니다. 합법 행동, 전달된 RNG의 재현성, 정책 불러오기를 확인했습니다. 로컬 평균 추론 시간은 약 0.0317ms였고 원본 A 정책 상태 및 파일 해시와의 일치, 추가 5핸드 실행 후 모델 상태 불변도 확인했습니다. 대회 검사 2,000핸드와 추가 확인 5핸드는 추론만 했으며 재학습이나 대표 선택에 쓰지 않았습니다.
 
 이 수치는 GitHub 서버의 공식 공통 장비 시간이 아닙니다. PR Checks의 `tournament-validate` 결과를 따로 확인해야 합니다. 상세 로컬 검사 기록은 `validation_local.json`입니다.
+
+## 제출 연결
+
+[제출 안내 이슈 #18](https://github.com/finance-p-project/Texas-rule-based/issues/18)과 [제출 PR #13](https://github.com/finance-p-project/Texas-rule-based/pull/13)을 연결했습니다. 공통 대회 검사 워크플로가 있는 `main`을 기준으로 검토합니다. 공식 추론 시간은 PR Checks의 `tournament-validate` 요약을 기준으로 합니다.
