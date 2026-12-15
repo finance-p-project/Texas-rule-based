@@ -1,6 +1,6 @@
 # 5팀 대회 (GitHub Actions)
 
-공통 규칙([`docs/common_match_rules.md`](../docs/common_match_rules.md)) 8번의 대회를 GitHub에서 자동으로 돌리고, 결과를 GitHub Pages에 게시합니다. 누군가의 컴퓨터를 켜 둘 필요가 없고, 결과 페이지는 계속 열려 있습니다.
+PR 11 공통 규칙([`docs/common_match_rules.md`](../docs/common_match_rules.md))의 "대회 방식"대로 5팀 대회를 GitHub에서 자동으로 돌리고, 결과를 GitHub Pages에 게시합니다. 누군가의 컴퓨터를 켜 둘 필요가 없고, 결과 페이지는 계속 열려 있습니다.
 
 ## 흐름
 ```
@@ -39,7 +39,7 @@
 | `team`, `team_name` | 팀 번호, 팀 이름 | |
 | `algorithm` | 알고리즘 이름 | |
 | `type` | A\~F | `share`와 맞는지 (B, D, E만 공유) |
-| `trained_hands` | 제출 정책의 학습 판 수 | 100만 이하 (규칙 5번) |
+| `trained_hands` | 제출 정책의 학습 판 수 | 100만 이하 (PR 11 규칙 "학습 예산") |
 | `total_training_hands` | 시험 포함 총 학습량 | 700만 이하 |
 | `seed` | 학습 시드 | 42 |
 | `code_commit` | 학습 코드 커밋 | |
@@ -56,11 +56,11 @@ python -m tournament.validate --only team5
 
 ## 자동 검사 내용 (`tournament-validate`)
 - 공통 엔진 테스트
-- `entry.json` 항목과 규칙 5번 조건
+- `entry.json` 항목과 PR 11 규칙 "학습 예산" 조건
 - 정책을 불러올 수 있는지, 신고한 유형과 카드 공유 여부가 맞는지
 - 고정 봇 3종과 200배분씩 쳐서 반칙 행동이 없는지 (반칙이면 엔진이 오류를 냄)
 - 같은 시드로 두 번 돌려 결과가 같은지
-- `act()` 평균 시간이 10ms 이하인지 (스레드 1개, 처음 100번 제외, 규칙 7번). **GitHub 서버에서 잰 값이 "공통 장비 평균 추론 ms"입니다.**
+- `act()` 평균 시간이 10ms 이하인지 (스레드 1개, 처음 100번 제외, PR 11 규칙 "제출물"). **GitHub 서버에서 잰 값이 "공통 장비 평균 추론 ms"입니다.**
 
 봇 상대 값은 동작 확인용이라 성적으로 보지 않습니다.
 
@@ -74,7 +74,7 @@ python -m tournament.validate --only team5
    - 순위는 규칙대로 각 팀 4대진(합산 값)의 평균 BB/100입니다.
 5. 실행 요약과 `tournament-results` 아티팩트에 결과 표와 원본 JSON이 남습니다. 결과에는 커밋 번호와 제출 파일 해시가 들어가서, 어떤 파일로 친 결과인지 확인할 수 있습니다.
 
-규칙 8번의 "한 사람의 기계에서 전부 돌린다"는 "같은 종류의 GitHub 서버에서 전부 돌린다"로 바꿔 적용합니다. 이 부분은 팀 합의가 필요합니다.
+PR 11 규칙 "대회 방식"의 "한 사람의 기계에서 전부 돌린다"는 "같은 종류의 GitHub 서버에서 전부 돌린다"로 바꿔 적용합니다. 이 부분은 팀 합의가 필요합니다.
 
 ## 처음 한 번 설정
 - 저장소 Settings → Pages → Build and deployment의 Source를 **GitHub Actions**로 바꿉니다. 게시 주소는 `https://finance-p-project.github.io/Texas-rule-based/`가 됩니다.

@@ -20,7 +20,7 @@ from holdem_common import VERSION as ENGINE_VERSION
 
 ROOT = Path(__file__).resolve().parent / "entries"
 REPO = Path(__file__).resolve().parent.parent
-TYPES = {  # PR 11 rules, section 3: networks, reward, teammates' cards in play
+TYPES = {  # PR 11 rules, "유형 (A~F)": networks, reward, teammates' cards in play
     "A": ("individual", "individual", False), "B": ("individual", "individual", True),
     "C": ("shared", "team", False), "D": ("shared", "team", True),
     "E": ("individual", "team", True), "F": ("individual", "team", False),
@@ -55,15 +55,15 @@ def check_record(folder):
     if e["type"] not in TYPES:
         problems.append(f"type must be one of A-F, got {e['type']!r}")
     if not isinstance(e["trained_hands"], int) or not 0 < e["trained_hands"] <= MAX_RUN_HANDS:
-        problems.append(f"trained_hands must be 1..{MAX_RUN_HANDS:,} (rules 5)")
+        problems.append(f"trained_hands must be 1..{MAX_RUN_HANDS:,} (PR 11 rules, '학습 예산')")
     if not isinstance(e["total_training_hands"], int) or not e["trained_hands"] <= e["total_training_hands"] <= MAX_TOTAL_HANDS:
-        problems.append(f"total_training_hands must be trained_hands..{MAX_TOTAL_HANDS:,} (rules 5)")
+        problems.append(f"total_training_hands must be trained_hands..{MAX_TOTAL_HANDS:,} (PR 11 rules, '학습 예산')")
     if e["seed"] != 42:
-        problems.append("seed must be 42 (rules 5)")
+        problems.append("seed must be 42 (PR 11 rules, '학습 예산')")
     if e["engine_version"] != ENGINE_VERSION:
         problems.append(f"engine_version {e['engine_version']!r} differs from the common engine {ENGINE_VERSION}")
     if not (isinstance(e["hardware"]["run_hours"], (int, float)) and 0 < e["hardware"]["run_hours"] <= MAX_RUN_HOURS):
-        problems.append(f"hardware.run_hours must be 0..{MAX_RUN_HOURS} (rules 5)")
+        problems.append(f"hardware.run_hours must be 0..{MAX_RUN_HOURS} (PR 11 rules, '학습 예산')")
     if not (Path(folder) / "entry.py").exists():
         problems.append("entry.py missing")
     return problems

@@ -8,7 +8,7 @@ The deals here are a smoke test against the fixed bots, not an evaluation.
 """
 import os
 
-for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):  # rules 7: one thread
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):  # PR 11 rules, "제출물": one thread
     os.environ.setdefault(_v, "1")
 
 import argparse  # noqa: E402
@@ -21,7 +21,7 @@ from holdem_common import BOTS, VERSION as ENGINE_VERSION  # noqa: E402
 from holdem_common.match import Timed, duplicate_match  # noqa: E402
 from . import entries  # noqa: E402
 
-ACT_LIMIT_MS = 10.0  # rules 7
+ACT_LIMIT_MS = 10.0  # PR 11 rules, "제출물"
 CHECK_SEED = 7       # smoke-test seed; neither the validation seed (1000) nor the tournament seed
 
 
@@ -48,7 +48,7 @@ def validate(folder, deals):
         r["smoke_bb100"] = vs
         r["act_ms_mean"], r["act_ms_worst"], r["act_calls"] = timed.mean_ms(), 1000 * timed.worst, timed.calls
         if not r["act_ms_mean"] <= ACT_LIMIT_MS:
-            r["problems"].append(f"act() mean {r['act_ms_mean']:.2f} ms exceeds {ACT_LIMIT_MS} ms (rules 7)")
+            r["problems"].append(f"act() mean {r['act_ms_mean']:.2f} ms exceeds {ACT_LIMIT_MS} ms (PR 11 rules, '제출물')")
         # Same seed, fresh policy: same result (randomness must come from the rng the engine passes in)
         again = [duplicate_match(entries.load(folder), BOTS["tight"](), deals, CHECK_SEED)["bb100"] for _ in range(2)]
         if again[0] != again[1] or round(again[0], 1) != vs["tight"]:

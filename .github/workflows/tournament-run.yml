@@ -1,6 +1,6 @@
 name: tournament-run
 
-# The tournament (PR 11 rules, section 8). Started by hand after the submission deadline:
+# The tournament (PR 11 rules, "대회 방식"). Started by hand after the submission deadline:
 #   Actions tab -> tournament-run -> Run workflow, with the tournament seed announced after the deadline.
 # Each pairing is played in 3 rounds (seeds seed, seed+1, seed+2) of 50,000 deals = 100,000 hands each.
 # Every (pairing, round) runs as its own job on one machine type; the results are combined and published to GitHub Pages.

@@ -1,4 +1,4 @@
-"""One round of one tournament pairing (PR 11 rules, section 8): duplicate evaluation on the common engine.
+"""One round of one tournament pairing (PR 11 rules, "대회 방식"): duplicate evaluation on the common engine.
 
     python -m tournament.run_pair --a team1 --b team2 --seed <tournament seed> --round 0 --deals 50000
 
@@ -7,7 +7,7 @@ Writes <out>/<a>_vs_<b>_r<k>.json. The tournament workflow runs every (pairing, 
 """
 import os
 
-for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):  # rules 7: one thread
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):  # PR 11 rules, "제출물": one thread
     os.environ.setdefault(_v, "1")
 
 import argparse  # noqa: E402
@@ -20,7 +20,7 @@ from holdem_common.match import Timed, duplicate_match  # noqa: E402
 from . import entries  # noqa: E402
 from .validate import one_thread  # noqa: E402
 
-RESERVED_SEEDS = {42, 1000}  # training and validation seeds (rules 6)
+RESERVED_SEEDS = {42, 1000}  # training and validation seeds (PR 11 rules, "대표 정책 고르기")
 ROUNDS = 3
 
 

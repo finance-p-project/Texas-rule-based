@@ -1,4 +1,4 @@
-"""Combine the pairing results into the standings (PR 11 rules, section 8) and build the results site.
+"""Combine the pairing results into the standings (PR 11 rules, "대회 방식") and build the results site.
 
     python -m tournament.aggregate --pairs tournament_out/pairs --site tournament_out/site
 
