@@ -1,0 +1,62 @@
+{
+  "format": "ppo-common-v1",
+  "mode": "F",
+  "config": {
+    "profile": "main",
+    "hands": 1000000,
+    "warmup": 20000,
+    "seed": 42,
+    "engine_commit": "5bd68f7836511b18dda26f8630dfd72d0eb4bb0f",
+    "engine_version": "1.0.0",
+    "dim": 335,
+    "hidden": 32,
+    "batch": 256,
+    "snapshot_interval": 1024,
+    "historical_interval": 16384,
+    "historical_pool_size": 4,
+    "checkpoint_interval": 8192,
+    "epochs": 4,
+    "minibatch": 512,
+    "clip": 0.2,
+    "entropy": 0.01,
+    "learning_rate_start": 0.0003,
+    "learning_rate_end": 0.0001,
+    "gamma": 1,
+    "opponent_mix": {
+      "latest": 0.6,
+      "historical": 0.25,
+      "bot": 0.15
+    },
+    "reward": "individual profit/BB or team sum/(3*BB)",
+    "actor_critic_info": "same type-allowed observation",
+    "central_network": false,
+    "code_sha256": "0ec193d23915781728c43cb09507eb8d02f95acc32a78697294977fe7bdf146a"
+  },
+  "hands": 1000000,
+  "decisions": 4056886,
+  "elapsed_seconds": 356.5199070828967,
+  "reason": "hands_completed",
+  "opponent_hands": {
+    "bot": 166806,
+    "latest": 587997,
+    "historical": 245197
+  },
+  "actor_change_l2": 15.275372933727594,
+  "critic_change_l2": 16.713311094181986,
+  "actor_optimizer_steps": 46888,
+  "critic_optimizer_steps": 46888,
+  "hardware_sessions": [
+    {
+      "starting_hands": 0,
+      "cpu": "Apple M5",
+      "logical_cpu": 10,
+      "memory_bytes": 17179869184,
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "python": "3.13.16",
+      "numpy": "2.5.5",
+      "blas_threads": 1,
+      "parallel_worker_limit": 2,
+      "device": "CPU"
+    }
+  ]
+}

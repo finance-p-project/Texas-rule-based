@@ -1,0 +1,81 @@
+{
+  "local_timing_evaluation_hands": 1536,
+  "profile": "main",
+  "seed": 1000,
+  "deals": 10000,
+  "evaluation_hands": 660000,
+  "selection_rule": "internal 5 opponents mean BB/100, then mean versus 3 bots; unresolved exact double tie reported",
+  "winner": "D",
+  "pilot_top_type": null,
+  "exact_tie_requires_agreement": false,
+  "scores": [
+    {
+      "model": "D",
+      "internal_bb100": 34.709208333333336,
+      "bot_bb100": 737.7571944444443,
+      "training_hands": 1000000,
+      "training_minutes": 6.920796678463618,
+      "actor_change_l2": 11.357747465404827,
+      "critic_change_l2": 18.30612469060799,
+      "rank": 1
+    },
+    {
+      "model": "A",
+      "internal_bb100": 32.242583333333336,
+      "bot_bb100": 753.3667083333333,
+      "training_hands": 1000000,
+      "training_minutes": 6.383039034033815,
+      "actor_change_l2": 17.60448959400507,
+      "critic_change_l2": 21.19281108005628,
+      "rank": 2
+    },
+    {
+      "model": "B",
+      "internal_bb100": 26.592833333333328,
+      "bot_bb100": 837.6053472222221,
+      "training_hands": 1000000,
+      "training_minutes": 7.553754522216817,
+      "actor_change_l2": 19.025896935911483,
+      "critic_change_l2": 22.766731832410805,
+      "rank": 3
+    },
+    {
+      "model": "C",
+      "internal_bb100": -5.790208333333333,
+      "bot_bb100": 905.6601388888889,
+      "training_hands": 1000000,
+      "training_minutes": 6.629668725701049,
+      "actor_change_l2": 11.654512246217832,
+      "critic_change_l2": 16.151221044192795,
+      "rank": 4
+    },
+    {
+      "model": "E",
+      "internal_bb100": -42.752583333333334,
+      "bot_bb100": 681.7413749999998,
+      "training_hands": 1000000,
+      "training_minutes": 6.651598801401755,
+      "actor_change_l2": 16.675019499762072,
+      "critic_change_l2": 18.47693301052671,
+      "rank": 5
+    },
+    {
+      "model": "F",
+      "internal_bb100": -45.00183333333334,
+      "bot_bb100": 688.120986111111,
+      "training_hands": 1000000,
+      "training_minutes": 5.941998451381611,
+      "actor_change_l2": 15.275372933727594,
+      "critic_change_l2": 16.713311094181986,
+      "rank": 6
+    }
+  ],
+  "policy_sha256": {
+    "A": "e4eecfa89b7d0ca09a911fb6fd9fb8c64240df0bc6aec09e583eb70ffa23e61f",
+    "B": "b1bedb8720345ec7b7fe0c606e8c1825e0470282e259a854a65b1fcf61f0adb3",
+    "C": "236b36c731a6044162dd30925f7d858d9716d97b6ef5323ffb1bb8fbdbf2370e",
+    "D": "3fa3a3477a974340be6f6f6893383d0cc24a72845abe1a511f29d1f17cf9a7b5",
+    "E": "3ece74f6e0f4fae74c5d05b6741017a7e8c23e1a9a3b6ff99103efbb80b55d09",
+    "F": "0feaa5b8be8d8e02daee204e2a795de2593542cf756fdf62c5cddf31dff6a1da"
+  }
+}
