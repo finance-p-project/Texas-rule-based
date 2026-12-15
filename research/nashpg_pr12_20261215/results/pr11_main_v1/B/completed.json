@@ -1,0 +1,8 @@
+{
+  "mode": "B",
+  "hands": 1000000,
+  "updates": 15625,
+  "elapsed_seconds": 7529.188000000009,
+  "stop_reason": "hand_limit",
+  "status": "LOCAL_ENGINE_NOT_CERTIFIED_FOR_OFFICIAL_SUBMISSION"
+}
