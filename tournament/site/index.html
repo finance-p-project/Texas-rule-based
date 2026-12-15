@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>홀덤 팀 대회 결과</title>
+<style>
+  :root {
+    --surface: #ffffff; --surface-2: #f6f7f9; --line: #e3e5e8;
+    --text: #191919; --text-2: #5f6368; --accent: #257de0;
+    --pos: #257de0; --neg: #ec4647; --mid: #efefef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --surface: #191919; --surface-2: #222326; --line: #34363a;
+      --text: #efefef; --text-2: #a0a4aa; --accent: #338ced;
+      --pos: #338ced; --neg: #eb6263; --mid: #383838;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--text);
+         font: 15px/1.55 system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 40px 0 12px; }
+  .meta { color: var(--text-2); font-size: 13px; }
+  .meta code { font-size: 12px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--text-2); font-weight: 600; font-size: 13px; }
+  td.num, th.num { text-align: right; }
+  .rank { font-weight: 700; }
+  .tag { display: inline-block; padding: 1px 7px; border-radius: 10px; background: var(--surface-2);
+         border: 1px solid var(--line); font-size: 12px; color: var(--text-2); }
+  .grid { display: grid; gap: 2px; }
+  .cell { border-radius: 4px; padding: 10px 4px; text-align: center; min-width: 76px;
+          font-variant-numeric: tabular-nums; position: relative; }
+  .cell .v { font-size: 15px; font-weight: 700; }
+  .cell .ci { font-size: 11px; opacity: .85; }
+  .cell.unsure .v { font-weight: 400; }
+  .cell.unsure::after { content: ""; position: absolute; inset: 3px; border: 1px dashed currentColor;
+                        border-radius: 3px; opacity: .55; }
+  .cell.self { background: var(--surface-2); color: var(--text-2); }
+  .head { font-size: 13px; color: var(--text-2); display: flex; align-items: center; padding: 0 6px; }
+  .colhead { justify-content: center; }
+  .legend { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-2); margin-top: 10px; flex-wrap: wrap; }
+  .bar { width: 160px; height: 10px; border-radius: 5px;
+         background: linear-gradient(90deg, var(--neg), var(--mid), var(--pos)); }
+  .note { color: var(--text-2); font-size: 13px; }
+  .tip { position: fixed; pointer-events: none; background: var(--text); color: var(--surface);
+         padding: 6px 9px; border-radius: 6px; font-size: 12px; opacity: 0; transition: opacity .1s; z-index: 5; }
+  #error { color: var(--neg); }
+</style>
+</head>
+<body>
+<main>
+  <h1>홀덤 팀 대회 결과</h1>
+  <div class="meta" id="meta">불러오는 중…</div>
+  <p id="error"></p>
+
+  <h2>순위</h2>
+  <div class="scroll"><table id="standings"></table></div>
+  <p class="note">순위는 각 팀이 치른 대진의 평균 BB/100(100판당 딴 빅블라인드)입니다. 공통 규칙(PR 11) 8번을 따릅니다.</p>
+
+  <h2>대진표</h2>
+  <div class="scroll"><div class="grid" id="matrix"></div></div>
+  <div class="legend"><span>행 팀이 짐</span><span class="bar"></span><span>행 팀이 이김</span>
+    <span>· 점선 칸: 95% 구간이 0을 포함(우세 여부 불확실)</span></div>
+
+  <h2>참가 정책</h2>
+  <div class="scroll"><table id="entries"></table></div>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const fmt = (x, d = 1) => (x > 0 ? "+" : "") + x.toFixed(d);
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+function hex(c) { c = c.replace("#", ""); return [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16)); }
+function mix(a, b, t) { const A = hex(a), B = hex(b); return "rgb(" + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",") + ")"; }
+function color(v, lim) {
+  const t = Math.max(-1, Math.min(1, v / lim));
+  return t >= 0 ? mix(css("--mid"), css("--pos"), t) : mix(css("--mid"), css("--neg"), -t);
+}
+function ink(rgb) {
+  const [r, g, b] = rgb.match(/\d+/g).map(Number);
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.55 ? "#ffffff" : "#191919";
+}
+const tip = document.getElementById("tip");
+function hover(el, text) {
+  el.addEventListener("mousemove", e => { tip.textContent = text; tip.style.opacity = 1;
+    tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px"; });
+  el.addEventListener("mouseleave", () => tip.style.opacity = 0);
+}
+const typeName = { A: "개별·개인·비공유", B: "개별·개인·공유", C: "공유·팀·비공유", D: "공유·팀·공유", E: "개별·팀·공유", F: "개별·팀·비공유" };
+
+fetch("data/results.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  const m = d.meta;
+  document.getElementById("meta").innerHTML =
+    `엔진 ${m.engine_version} · 평가 시드 ${m.seed} · 대진당 ${m.deals.toLocaleString()} 배분(자리 바꿔 ${(2 * m.deals).toLocaleString()}판) · ` +
+    `평가 ${m.evaluation_hands.toLocaleString()}판 · 커밋 <code>${esc((m.commit || "").slice(0, 7))}</code> · ${m.generated}`;
+
+  const st = document.getElementById("standings");
+  st.innerHTML = `<tr><th>순위</th><th>팀</th><th>알고리즘</th><th>유형</th><th class="num">평균 BB/100</th><th class="num">이긴 대진</th><th class="num">act() ms</th></tr>` +
+    d.standings.map(r => `<tr><td class="rank">${r.rank}</td><td>${esc(r.team)}. ${esc(r.team_name)}</td><td>${esc(r.algorithm)}</td>` +
+      `<td><span class="tag">${r.type} ${typeName[r.type]}</span></td><td class="num">${fmt(r.mean_bb100)}</td>` +
+      `<td class="num">${r.wins} / ${d.standings.length - 1}</td><td class="num">${r.act_ms.toFixed(2)}</td></tr>`).join("");
+
+  const order = d.standings.map(r => r.entry);
+  const name = Object.fromEntries(d.standings.map(r => [r.entry, `${r.team}. ${r.team_name}`]));
+  const lim = Math.max(1, ...order.flatMap(x => order.filter(y => y !== x).map(y => Math.abs(d.matrix[x][y].bb100))));
+  const grid = document.getElementById("matrix");
+  grid.style.gridTemplateColumns = `minmax(120px, auto) repeat(${order.length}, minmax(76px, 1fr))`;
+  grid.appendChild(Object.assign(document.createElement("div"), { className: "head" }));
+  order.forEach(y => grid.appendChild(Object.assign(document.createElement("div"), { className: "head colhead", textContent: name[y] })));
+  order.forEach(x => {
+    grid.appendChild(Object.assign(document.createElement("div"), { className: "head", textContent: name[x] }));
+    order.forEach(y => {
+      const c = document.createElement("div");
+      if (x === y) { c.className = "cell self"; c.textContent = "–"; }
+      else {
+        const v = d.matrix[x][y], bg = color(v.bb100, lim);
+        c.className = "cell" + (v.uncertain ? " unsure" : "");
+        c.style.background = bg; c.style.color = ink(bg);
+        c.innerHTML = `<div class="v">${fmt(v.bb100)}</div><div class="ci">±${v.ci95.toFixed(1)}</div>`;
+        hover(c, `${name[x]} 대 ${name[y]}: ${fmt(v.bb100, 2)} ± ${v.ci95.toFixed(2)} BB/100` + (v.uncertain ? " (우세 여부 불확실)" : ""));
+      }
+      grid.appendChild(c);
+    });
+  });
+
+  const en = document.getElementById("entries");
+  en.innerHTML = `<tr><th>팀</th><th>보상 수식</th><th>Critic 구조</th><th class="num">학습 판 수</th><th class="num">총 학습량</th><th>장비</th><th>코드 커밋</th></tr>` +
+    order.map(k => { const e = d.entries[k], h = e.hardware;
+      return `<tr><td>${esc(name[k])}</td><td>${esc(e.reward)}</td><td>${esc(e.critic)}</td><td class="num">${e.trained_hands.toLocaleString()}</td>` +
+        `<td class="num">${e.total_training_hands.toLocaleString()}</td><td>${esc(h.cpu)}, 코어 ${esc(h.cores)}, ${esc(h.run_hours)}시간</td>` +
+        `<td><code>${esc(String(e.code_commit).slice(0, 7))}</code></td></tr>`; }).join("");
+}).catch(err => {
+  document.getElementById("meta").textContent = "";
+  document.getElementById("error").textContent = "결과 파일(data/results.json)을 불러오지 못했습니다: " + err.message;
+});
+</script>
+</body>
+</html>
