@@ -1,0 +1,192 @@
+{
+  "session": {
+    "started_unix": 1797238120.9797914,
+    "engine_commit": "5bd68f7836511b18dda26f8630dfd72d0eb4bb0f",
+    "engine_sha256": "c426dcc406d7a0164faa78b25c3ed881ae1378976b9c64c99b867fbc0c29392c",
+    "training_seed": 42,
+    "validation_seed": 1000,
+    "target_hands_per_type": 1000000,
+    "max_hours_per_type": 12,
+    "total_budget": 7000000,
+    "sequential": true,
+    "status": "completed",
+    "device_note": "Execution host recorded in hardware.json; not the user MacBook. Tournament laptop requirement not assumed satisfied.",
+    "allow_unmerged_engine": true,
+    "current_type": null,
+    "finished_unix": 1797255754.1479828
+  },
+  "budget": {
+    "reserved_hands": 6000512,
+    "batches": 46882
+  },
+  "runs": {
+    "A": {
+      "config": {
+        "mode": "A",
+        "hands": 1000000,
+        "seed": 42,
+        "hidden": 32,
+        "lr": 0.001,
+        "batch": 128,
+        "refresh": 1024,
+        "hours": 12.0,
+        "provisional": false,
+        "allow_unmerged_engine": true,
+        "engine_version": "1.0.0",
+        "engine_commit": "5bd68f7836511b18dda26f8630dfd72d0eb4bb0f",
+        "engine_sha256": "c426dcc406d7a0164faa78b25c3ed881ae1378976b9c64c99b867fbc0c29392c",
+        "dim": 316
+      },
+      "hardware": {
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "processor": "",
+        "cpu_count": 9,
+        "blas_threads": 1,
+        "concurrent_runs": 1,
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "memory_bytes": 10451402752
+      }
+    },
+    "B": {
+      "config": {
+        "mode": "B",
+        "hands": 1000000,
+        "seed": 42,
+        "hidden": 32,
+        "lr": 0.001,
+        "batch": 128,
+        "refresh": 1024,
+        "hours": 12.0,
+        "provisional": false,
+        "allow_unmerged_engine": true,
+        "engine_version": "1.0.0",
+        "engine_commit": "5bd68f7836511b18dda26f8630dfd72d0eb4bb0f",
+        "engine_sha256": "c426dcc406d7a0164faa78b25c3ed881ae1378976b9c64c99b867fbc0c29392c",
+        "dim": 316
+      },
+      "hardware": {
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "processor": "",
+        "cpu_count": 9,
+        "blas_threads": 1,
+        "concurrent_runs": 1,
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "memory_bytes": 10451402752
+      }
+    },
+    "C": {
+      "config": {
+        "mode": "C",
+        "hands": 1000000,
+        "seed": 42,
+        "hidden": 32,
+        "lr": 0.001,
+        "batch": 128,
+        "refresh": 1024,
+        "hours": 12.0,
+        "provisional": false,
+        "allow_unmerged_engine": true,
+        "engine_version": "1.0.0",
+        "engine_commit": "5bd68f7836511b18dda26f8630dfd72d0eb4bb0f",
+        "engine_sha256": "c426dcc406d7a0164faa78b25c3ed881ae1378976b9c64c99b867fbc0c29392c",
+        "dim": 316
+      },
+      "hardware": {
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "processor": "",
+        "cpu_count": 9,
+        "blas_threads": 1,
+        "concurrent_runs": 1,
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "memory_bytes": 10451402752
+      }
+    },
+    "D": {
+      "config": {
+        "mode": "D",
+        "hands": 1000000,
+        "seed": 42,
+        "hidden": 32,
+        "lr": 0.001,
+        "batch": 128,
+        "refresh": 1024,
+        "hours": 12.0,
+        "provisional": false,
+        "allow_unmerged_engine": true,
+        "engine_version": "1.0.0",
+        "engine_commit": "5bd68f7836511b18dda26f8630dfd72d0eb4bb0f",
+        "engine_sha256": "c426dcc406d7a0164faa78b25c3ed881ae1378976b9c64c99b867fbc0c29392c",
+        "dim": 316
+      },
+      "hardware": {
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "processor": "",
+        "cpu_count": 9,
+        "blas_threads": 1,
+        "concurrent_runs": 1,
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "memory_bytes": 10451402752
+      }
+    },
+    "E": {
+      "config": {
+        "mode": "E",
+        "hands": 1000000,
+        "seed": 42,
+        "hidden": 32,
+        "lr": 0.001,
+        "batch": 128,
+        "refresh": 1024,
+        "hours": 12.0,
+        "provisional": false,
+        "allow_unmerged_engine": true,
+        "engine_version": "1.0.0",
+        "engine_commit": "5bd68f7836511b18dda26f8630dfd72d0eb4bb0f",
+        "engine_sha256": "c426dcc406d7a0164faa78b25c3ed881ae1378976b9c64c99b867fbc0c29392c",
+        "dim": 316
+      },
+      "hardware": {
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "processor": "",
+        "cpu_count": 9,
+        "blas_threads": 1,
+        "concurrent_runs": 1,
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "memory_bytes": 10451402752
+      }
+    },
+    "F": {
+      "config": {
+        "mode": "F",
+        "hands": 1000000,
+        "seed": 42,
+        "hidden": 32,
+        "lr": 0.001,
+        "batch": 128,
+        "refresh": 1024,
+        "hours": 12.0,
+        "provisional": false,
+        "allow_unmerged_engine": true,
+        "engine_version": "1.0.0",
+        "engine_commit": "5bd68f7836511b18dda26f8630dfd72d0eb4bb0f",
+        "engine_sha256": "c426dcc406d7a0164faa78b25c3ed881ae1378976b9c64c99b867fbc0c29392c",
+        "dim": 316
+      },
+      "hardware": {
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "processor": "",
+        "cpu_count": 9,
+        "blas_threads": 1,
+        "concurrent_runs": 1,
+        "python": "3.12.16",
+        "numpy": "2.3.5",
+        "memory_bytes": 10451402752
+      }
+    }
+  }
+}
