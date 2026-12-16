@@ -1,0 +1,12 @@
+{
+  "commit": "5bd68f7836511b18dda26f8630dfd72d0eb4bb0f",
+  "version": "1.0.0",
+  "git_blobs": {
+    "holdem_common/__init__.py": "6f9cf13e246c6681668c95aa926ae9b4a29c6edc",
+    "holdem_common/bots.py": "1f42715b8ac64e2c6f4cd81fc31332e1c66d85b1",
+    "holdem_common/engine.py": "6e1e89f4d78f730c4963cbf31a4f71f6ea2f3c0d",
+    "holdem_common/hand_rank.py": "9b47464fb2c34cbb4a4da1fac5d0d8ce98dc3c82",
+    "holdem_common/match.py": "d7ceb21524b7ba1aa028c22c8b23bd326437e20e",
+    "holdem_common/test_engine.py": "d3853b57e812417c2a4cc35a5bef99f71f00cba3"
+  }
+}

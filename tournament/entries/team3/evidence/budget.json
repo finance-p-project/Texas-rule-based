@@ -1,0 +1,18 @@
+{
+  "limit": 7000000,
+  "reservations": {
+    "pilot/A": 2048,
+    "pilot/B": 2048,
+    "pilot/C": 2048,
+    "pilot/D": 2048,
+    "pilot/E": 2048,
+    "pilot/F": 2048,
+    "main/A": 1000000,
+    "main/B": 1000000,
+    "main/C": 1000000,
+    "main/D": 1000000,
+    "main/E": 1000000,
+    "main/F": 1000000
+  },
+  "total_reserved": 6012288
+}
