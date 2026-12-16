@@ -1,0 +1,39 @@
+{
+  "engine_commit": "5bd68f7836511b18dda26f8630dfd72d0eb4bb0f",
+  "engine_hashes": {
+    "holdem_common/README.md": "c5168ca9f3801010579d7f0e7af9026ff7d5e107f9f3a80ddc0bad9ddd946f45",
+    "holdem_common/__init__.py": "8d0e14d05f8a044e8a31884c5ae2b5d2612ec89789c60f720f3e80343e45bedf",
+    "holdem_common/bots.py": "3ef48e727b84ba5ac4d15c00cf29619a2dd8e722bd70c747ed29f2f4aab87262",
+    "holdem_common/engine.py": "69e98d28b6936db50c3b5fc0b0804958599d05ad4caaee3712104182454a427e",
+    "holdem_common/hand_rank.py": "cb9e2c8b3650d288c14a55efdda044dcfa076e3d7b99907c2c0a357d8844dddd",
+    "holdem_common/match.py": "f73933ce7b6591ce49d1dca0100840fc87bfd887b1be377a078860f0d95fd80c",
+    "holdem_common/test_engine.py": "325e0fa090f9af9155d59db07f77f15bc5b41657f4a6ec475604ebb2c498a610"
+  },
+  "source_hashes": {
+    "main.py": "aca2b845c772afa9d9c5371cfe9557b9a1cbfa81c6e0f9c30b35a915a5f41249",
+    "opponent_pool.py": "dd5f54ea0b06b60b9e60f0f4ad38b58a1b728dde8a7a214ef27fef54d43379d5",
+    "pilot.py": "c1fbf3cb94bc18ba316c8df56597e1424540383a9a45f3776126f78e34162fb4",
+    "poker_env.py": "6628536d79c64f289ab247249b4cc4bdc74653c813b09e68a43a5312cc5371a7",
+    "pr11_draft.py": "5c9a07656d2df2a244855f420b637c112d21041367699f1349d05883d2797c89",
+    "team_behavior_metrics.py": "653f6b1df3ea595f64f915743186d70a1b470c09f06e060e561e5e502aa57f79",
+    "test_pr11_draft.py": "c858d1500ffce384a25e3572e1bf60e5f279b1d90589727930e663650f24310c",
+    "tournament_env.py": "98991293941e0e477ddcc10d3112ebe9b21b476b5db168953f901c35fce4e500",
+    "tournament_models.py": "081735d188591c387db9ce1e37e1a2f192d0c7b2eac3de7d0b73feb5dded13b6",
+    "tournament_observation.py": "6de803d9c198872a7c04ceada5082743e8d12803fcb31055871786465ac0641d",
+    "tournament_rewards.py": "b1c5acc5380cb750707cf3f670512889cb133483137f2a64f35d8b0a4f375233",
+    "train_nashpg.py": "6cb2629861118582892fd7aed2d56fcc3a82a33f8d79f193697c60caa3d48c15"
+  },
+  "weight_hashes": {
+    "A": "bc4960f012000047fc09d5b34b08b8d2877184ec158cca1cf8893c2ab5d94370",
+    "B": "f07f20333a69103df8176ca273ef3e6512c10bda4800e1cfd22d4bd61c3cdcaf",
+    "C": "91d0791102cf4697ebd7da5d6aec3418fa62194936f8ab1049a824ed95e1ae24",
+    "D": "08acb2e143c8427502869076b495c3fb32f1aaca09e4698c3639d5e03e1251f9",
+    "E": "5316bb30d4447a2804ae9cca1f0a8b1e43ad250cd772c0ec45b5b71e703a956e",
+    "F": "df4587c9f10f57427395a9dcd7f48a9afc5fd3aa3d305cd46efa560af663ad0f"
+  },
+  "evaluator_sha256": "6499424a65d1492f2105eee755fc26e21965807c5a41e4bc9139f60b417fd45c",
+  "seed": 1000,
+  "deals": 10000,
+  "smoke": false,
+  "status": "COMMON_ENGINE_PR12_EVAL_LOCAL_TRAINING_NOT_CERTIFIED"
+}

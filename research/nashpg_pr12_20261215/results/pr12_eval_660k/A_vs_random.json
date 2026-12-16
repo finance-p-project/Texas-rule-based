@@ -1,0 +1,14 @@
+{
+  "a": "A",
+  "b": "random",
+  "bb100": 459.32874999999996,
+  "ci95_low": 406.4625440215173,
+  "ci95_high": 512.1949559784825,
+  "deals": 10000,
+  "hands": 20000,
+  "seed": 1000,
+  "elapsed_seconds": 36.91881880001165,
+  "a_act_ms": 0.45036182448838125,
+  "b_act_ms": 0.0034302097074833766,
+  "status": "COMMON_ENGINE_PR12_EVAL_LOCAL_TRAINING_NOT_CERTIFIED"
+}
