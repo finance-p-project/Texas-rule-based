@@ -1,0 +1,9 @@
+{
+  "status": "finished",
+  "completed_hands": 1000000,
+  "reserved_upper": 1000000,
+  "actual_completed_hands": 1000000,
+  "actual_reserved_upper": 1000000,
+  "lost_hands": 0,
+  "elapsed_seconds": 6770.391000000003
+}

@@ -1,0 +1,22 @@
+{
+  "team": 1,
+  "team_name": "NashPG-B",
+  "algorithm": "NashPG-inspired PPO",
+  "type": "B",
+  "trained_hands": 1000000,
+  "total_training_hands": 6022400,
+  "seed": 42,
+  "code_commit": "d11bec72e2d7e72c8aaf11a81e09069ac9f8ecce",
+  "engine_version": "1.0.0",
+  "reward": "Individual terminal chip profit / 100",
+  "critic": "Three independent local actor-critics, shared trunk within each actor-critic, separate value head, same permitted observation as actor",
+  "central_coordinator": false,
+  "hardware": {
+    "cpu": "Intel Core i7-4750HQ",
+    "cores": 4,
+    "threads": 1,
+    "concurrent_runs": 2,
+    "ram_gb": 8,
+    "run_hours": 1.79464416666667
+  }
+}
