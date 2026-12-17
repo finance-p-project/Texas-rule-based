@@ -3,7 +3,8 @@ name: tournament-run
 # The tournament (PR 11 rules, "대회 방식"). Started by hand after the submission deadline:
 #   Actions tab -> tournament-run -> Run workflow, with the tournament seed announced after the deadline.
 # Each pairing is played in 3 rounds (seeds seed, seed+1, seed+2) of 50,000 deals = 100,000 hands each.
-# Every (pairing, round) runs as its own job on one machine type; the results are combined and published to GitHub Pages.
+# Every (pairing, round) runs as its own job on one machine type; the results are combined and, when publish is on,
+# published to GitHub Pages. Turn publish off for extra check runs so the official results page stays as it is.
 on:
   workflow_dispatch:
     inputs:
@@ -14,6 +15,10 @@ on:
         description: "Deals per round (50000 = 100,000 hands; 3 rounds per pairing)"
         required: true
         default: "50000"
+      publish:
+        description: "Publish the results to GitHub Pages (off: results only in the run summary and artifact)"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -95,12 +100,14 @@ jobs:
         with:
           name: tournament-results
           path: tournament_out/
-      - uses: actions/upload-pages-artifact@v3
+      - if: inputs.publish
+        uses: actions/upload-pages-artifact@v3
         with:
           path: tournament_out/site
 
   deploy:
     needs: aggregate
+    if: inputs.publish
     runs-on: ubuntu-latest
     permissions:
       pages: write
